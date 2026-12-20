@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — decodificador WAV sem dependências (PCM 16/24/32 bits e float),
 // com reamostragem linear. Usado nos testes e no provedor básico.

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Playlists como itens de fila (seção 7.5): aceite das playlists da Fase 1.
 #include <QtTest>

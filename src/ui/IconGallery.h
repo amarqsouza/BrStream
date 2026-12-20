@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — galeria de ícones das vinhetas (seção 9.1), desenhados em código
 // (temas de rádio: microfone, nota, sino, aplausos, relógio, buzina, estrela...).

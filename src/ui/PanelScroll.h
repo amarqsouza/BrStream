@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — área de rolagem dos painéis acopláveis. Só rola quando o painel
 // não cabe nem no seu tamanho *mínimo*: o QScrollArea comum, quando algum item

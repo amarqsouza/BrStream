@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — janela principal (seção 13.1): cabeçalho fixo, painéis acopláveis,
 // menus, atalhos (13.4), layouts prontos e o menu Languages (13.5).

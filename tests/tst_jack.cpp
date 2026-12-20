@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Backend JACK de verdade (pipewire-jack): rodar com `pw-jack`. As portas NÃO são
 // ligadas às caixas (nada toca no estúdio). Confere ciclos, xruns, underruns,

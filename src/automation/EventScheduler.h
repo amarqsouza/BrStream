@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — Event Scheduler (seção 10). Gatilhos: horário fixo (diário, dias da
 // semana, data única) e "a cada N minutos". Precisão de ±1 s. Eventos perdidos

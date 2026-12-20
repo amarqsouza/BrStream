@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Fila + pré-carga dos decks: ordem, emendas sem buraco, reordenar, falhas.
 #include <QtTest>

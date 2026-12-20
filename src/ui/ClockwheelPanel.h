@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — clockwheels (seção 7.4): editor de slots com arrastar para
 // reordenar, "simular hora" (fila de exemplo sem tocar) e a grade semanal.

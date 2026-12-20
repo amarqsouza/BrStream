@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — loudness integrado EBU R128 / ITU-R BS.1770-4 (filtro K, blocos
 // de 400 ms com 75% de sobreposição, gates absoluto -70 LUFS e relativo -10 LU).

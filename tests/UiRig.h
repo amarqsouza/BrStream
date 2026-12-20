@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — estação completa para os testes de interface: provedor básico
 // (WAV), backend nulo em tempo real, pastas temporárias.

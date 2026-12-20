@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — biblioteca (seção 13.2): árvore de categorias + tabela de faixas com
 // busca instantânea; editar tags/pontos; arrastar para qualquer fila ou player.

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Auto DJ (seções 7.2–7.4). Inclui o aceite da Fase 1: 72 h de Auto DJ com 3
 // categorias sem nenhuma repetição que viole as regras (relógio simulado).

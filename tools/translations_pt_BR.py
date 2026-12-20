@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Traduções pt-BR do BrStream (idioma de referência do projeto, seção 13.5).
 # Uso: python3 tools/translations_pt_BR.py   (depois de rodar o lupdate)

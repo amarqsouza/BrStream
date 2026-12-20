@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Aceite do fluxo contínuo (seção 16, Fase 1): Auto DJ, passagens entre players,
 // crossfader, mic, vinhetas e trocas de saída na hora, por BRS_FLOW_MINUTES

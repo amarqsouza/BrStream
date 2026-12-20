@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — leitura e gravação de listas (.m3u, .m3u8, .pls) e varredura de pastas.
 #pragma once

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Icecast próprio em 127.0.0.1 para os testes, e um ouvinte HTTP simples.
 #pragma once

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — liga o motor aos dois players: distribui os eventos e mantém os
 // decks alimentados. Chamado periodicamente pela thread de controle.

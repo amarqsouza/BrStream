@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — PAL: corrotinas (seção 11.1). Todos os scripts rodam numa thread
 // de scripts, cada um como corrotina cooperativa (ucontext): as funções de

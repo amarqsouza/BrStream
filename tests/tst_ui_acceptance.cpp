@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Aceite da Fase 1 com a interface (seção 16): arrastar e soltar, playlists,
 // reordenação, quadro de vinhetas, idiomas, saídas, BG, crossfader, mic,

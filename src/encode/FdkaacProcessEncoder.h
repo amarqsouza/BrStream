@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — HE-AAC v1/v2 pelo programa fdkaac como processo externo: PCM
 // float pela entrada padrão, ADTS pela saída (seção 12.1). Nunca linka a

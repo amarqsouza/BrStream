@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright BrStream contributors -->
+<!-- Copyright 2026 Anderson Marques <amarqsouza@hotmail.com> -->
 <component type="desktop-application">
   <id>brstream</id>
   <metadata_license>CC0-1.0</metadata_license>
@@ -45,7 +45,7 @@
     <binary>brstream</binary>
   </provides>
   <developer>
-    <name>BrStream</name>
+    <name>Anderson Marques</name>
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>

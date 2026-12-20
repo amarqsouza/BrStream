@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — dropdown de saída de uma fonte + faixa colorida impossível de
 // confundir (seção 5.3.1): vermelha "NO AR", amarela "SÓ ESTÚDIO", azul "MONITOR".

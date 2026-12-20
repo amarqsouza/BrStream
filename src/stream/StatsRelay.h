@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — statistic relays (seção 12.5): ouvintes atuais e pico, lidos do
 // servidor: Icecast (/status-json.xsl), SHOUTcast v1 (/7.html) e v2 (/stats?sid=1).

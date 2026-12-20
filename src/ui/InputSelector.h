@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — dropdown de entrada física (seção 5.3): lista só as entradas do
 // computador (microfones, entradas de placa), a escolhida que sumiu e a opção

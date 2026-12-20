@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Icecast só neste computador, para testar a transmissão do BrStream sem root
 # e sem ligar o serviço do sistema. Ninguém da rede alcança. Ctrl+C para.

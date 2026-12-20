@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # BrStream — teste de longa duração (seção 17) / long-running soak test.

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — quadro de vinhetas (seção 9.1): páginas de botões, vinhetas
 // pré-carregadas na RAM (até 30 s), disparo sobre a música e o arquivo .brfx.

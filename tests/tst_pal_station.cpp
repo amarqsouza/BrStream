@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // PAL ligado à estação (seção 11.3): os objetos mexem no programa de verdade e
 // as funções de espera acordam na hora certa.

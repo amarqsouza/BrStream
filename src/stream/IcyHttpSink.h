@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — cliente de envio próprio (seção 3): Icecast 2 por HTTP PUT e
 // SHOUTcast v1 pelo protocolo ICY (porta + 1), com TLS opcional no Icecast.

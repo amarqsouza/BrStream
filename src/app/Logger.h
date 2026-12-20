@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — log em ~/.local/state/brstream/brstream.log, com rotação diária e
 // 14 dias guardados (seção 14). Níveis: debug, info, aviso, erro.

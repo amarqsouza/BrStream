@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — painel Voice FX (seções 5.6, 5.6.1 e 9.2): botão do mic (liga/desliga
 // ou enquanto pressionado; Espaço com o foco no painel), ganho de entrada, fader,

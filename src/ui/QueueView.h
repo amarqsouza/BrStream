@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — vista da fila com arrastar e soltar (seção 7.1): linha indicadora,
 // itens arrastados semitransparentes, rolagem automática nas bordas, prévia da

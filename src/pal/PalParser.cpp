@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — PAL: lexer e parser (Pascal, sem diferenciar maiúsculas).
 #include <QCoreApplication>

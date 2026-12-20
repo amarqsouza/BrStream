@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "app/MainWindow.h"
 
@@ -442,7 +443,8 @@ void MainWindow::createMenus()
     m_actAbout = m_helpMenu->addAction(QString(), this, [this] {
         QMessageBox::about(this, tr("About BrStream"),
                            tr("<b>BrStream %1</b><br>Radio automation for Linux.<br>License: GPL-3.0-or-later.")
-                               .arg(QStringLiteral(BRSTREAM_VERSION)));
+                                   .arg(QStringLiteral(BRSTREAM_VERSION))
+                               + QStringLiteral("<br>Copyright © 2026 Anderson Marques"));
     });
 }
 

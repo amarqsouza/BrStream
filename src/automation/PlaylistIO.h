@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — abrir e salvar playlists como itens de fila (seção 7.5):
 // .m3u/.m3u8/.pls e o formato próprio .brpl (JSON).

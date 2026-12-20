@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Importação em segundo plano e expansão de pastas/playlists (seções 6.2 e 8).
 #include <QtTest>

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — scripts PAL ligados à estação (seções 11.3 e 13.2): os objetos
 // PAL, Player1/2, AutoPlayer, OtherPlayer, Queue, Cat[], Mixer, Encoders e

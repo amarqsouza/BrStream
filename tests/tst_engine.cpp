@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Motor offline (backend nulo): transições com precisão de amostra, stop,
 // pause, falha de arquivo, underrun, crossfader, saídas e regra de tempo real.

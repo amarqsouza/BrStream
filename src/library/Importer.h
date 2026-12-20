@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — importação e análise em segundo plano (seção 6.2). Nada aqui
 // bloqueia a interface: os arquivos são lidos em threads de prioridade baixa e

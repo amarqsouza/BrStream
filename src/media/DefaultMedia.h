@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — provedor de mídia de produção: FFmpeg, JACK, LAME, libshout, TagLib.
 #pragma once

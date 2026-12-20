@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — mixer (seção 13.2): crossfader entre os players com trava no
 // centro, faders independentes de Player 1, Player 2, SFX, Mic e Line (com a

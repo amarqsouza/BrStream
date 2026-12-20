@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — Agenda (Event Scheduler, seção 10): lista de eventos, próximo
 // disparo e o editor com todos os gatilhos e ações.

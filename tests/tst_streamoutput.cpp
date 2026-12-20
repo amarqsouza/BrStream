@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Envio (seção 12.0): fluxo contínuo, silêncio no ritmo do relógio quando o
 // motor trava, reconexão, metadados e espera com tudo parado.

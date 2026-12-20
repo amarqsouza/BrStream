@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Fase 1, filas (seção 7.1): reordenar, mover vários, desfazer/refazer,
 // separadores, itens ausentes, loop, hora prevista e aceite da reordenação.

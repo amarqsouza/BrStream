@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Fase 1, motor: microfone independente, ducking por fonte, vinhetas sobre a
 // música, pré-escuta "Ouvir", preview fora do ar, ganho por faixa e passagem

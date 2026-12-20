@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — a estação: junta motor, players, biblioteca, Auto DJ, vinhetas,
 // saídas, envio e gravação. Usada pela interface e pelo modo --headless, e

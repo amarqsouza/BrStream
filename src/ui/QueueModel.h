@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — modelo da fila de um player (seção 7.1). A primeira linha é a
 // faixa no ar (travada); depois vêm os itens da fila com a hora prevista.

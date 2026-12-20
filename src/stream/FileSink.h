@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — gravação em arquivo (seção 12.2): pasta, padrão de nome com data e
 // hora e divisão por hora opcional. MP3 grava os bytes do encoder; PCM vira WAV.

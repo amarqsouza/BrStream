@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Aceite da Fase 0, acelerado: 24 h de programação (padrão) renderizadas pelo
 // backend nulo mais rápido que o tempo real. Confere que não há silêncio no ar,

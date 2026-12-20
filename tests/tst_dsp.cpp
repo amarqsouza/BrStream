@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Cadeia DSP do ar (seção 5.7): EQ, crossover, compressor, AGC, limitador com
 // pico real, bypass com latência fixa, presets e regra de tempo real.

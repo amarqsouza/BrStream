@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Encoders da Fase 2 (seção 12): AAC-LC e HE-AAC pelo cliente próprio no
 // Icecast, SHOUTcast v1 (protocolo ICY, pela porta de compatibilidade do

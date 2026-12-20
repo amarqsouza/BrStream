@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — PAL: valores do interpretador (seção 11.2). Integer, Float, String,
 // Boolean, DateTime (dias desde 30/12/1899, como o TDateTime) e objetos do

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — AAC-LC pelo encoder nativo do FFmpeg, em ADTS (seção 12.1).
 #pragma once

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Aceite da Fase 2 (seção 16): locutor operando ao vivo por BRS_LIVE_MINUTES
 // (padrão 120) — microfone abrindo e fechando com ducking, quadro de vinhetas,

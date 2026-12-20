@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // PAL (seção 11.1): corrotinas cooperativas, fatias de 100 000 instruções,
 // espera sem bloquear, erro que para só aquele script e o laço infinito que

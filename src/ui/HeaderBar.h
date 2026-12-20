@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — cabeçalho fixo (seção 13.1.1): status da transmissão numa
 // "lâmpada" de estúdio, indicadores MIC/REC/AUTO e o relógio (com a data e o

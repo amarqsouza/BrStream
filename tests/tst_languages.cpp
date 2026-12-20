@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Idiomas (seção 13.5): .ts lido direto, pastas do sistema e do usuário,
 // porcentagem, nome nativo, arquivo quebrado, troca na hora e plurais.

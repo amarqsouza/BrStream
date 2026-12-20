@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Mídia real: decodificação FFmpeg dos formatos da seção 6.2, posicionamento,
 // análise (Gap Killer), tags e o encoder MP3.

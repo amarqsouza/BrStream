@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — idiomas (seção 13.5): lê os .ts do Qt diretamente (sem compilar),
 // das pastas do sistema e do usuário, e troca a interface na hora.

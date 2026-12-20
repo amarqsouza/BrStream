@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — tudo o que depende das bibliotecas de mídia (FFmpeg, JACK, LAME,
 // libshout, TagLib) passa por esta interface. A interface gráfica e a Station

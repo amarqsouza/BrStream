@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Event Scheduler (seção 10), gravação em arquivo (12.2) e log com rotação (14).
 #include <QtTest>

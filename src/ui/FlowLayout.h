@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — layout que põe os itens lado a lado e quebra para a linha de
 // baixo quando falta largura (opções da fila em painéis estreitos ou em

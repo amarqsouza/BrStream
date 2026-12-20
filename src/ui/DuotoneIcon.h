@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — ícones duotone dos decks: o símbolo universal (▶ ❚❚ ■ ⏭ 🔁 🎧)
 // sobre um disco da mesma cor, mais claro. Desenhados por código: nítidos em

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Aceite da Fase 3: os scripts de referência (scripts/examples) rodam na
 // estação de verdade. O único ajuste é o das constantes de horário, trocadas

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — PAL: interpretador por árvore (seção 11.1). O programa (objetos,
 // espera, log) entra pelos Hooks; a corrotina e o limite de instruções por

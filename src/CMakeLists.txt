@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Núcleo: motor, DSP, fluxo de faixas e filas. Só depende do Qt Core.

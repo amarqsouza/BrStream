@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — quadro de vinhetas (seção 9.1): grade de botões com ícone e nome,
 // páginas em abas, engrenagem para o modo de edição (Salvar/Cancelar), arrastar

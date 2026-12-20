@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — painel de playlists (seção 7.5): a pasta de playlists com nome,
 // faixas, duração e data; busca; recentes; renomear, duplicar, excluir (lixeira);

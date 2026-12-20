@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — painel de scripts (seção 11.1): lista, iniciar/parar, iniciar com
 // o programa, editor com realce e números de linha, e o log de cada script.

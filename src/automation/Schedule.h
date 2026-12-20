@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — hora prevista de início de cada item da fila (seção 7.1),
 // com as mesmas regras de transição do motor.

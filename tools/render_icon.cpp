@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Gera os PNGs do ícone (hicolor) a partir do SVG, na compilação.
 // Uso: brs_render_icon <icone.svg> <pasta-hicolor> <tamanho>...

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — editor de faixa (seção 13.3): forma de onda com marcadores
 // arrastáveis de cue_in, intro, fade_out e cue_out, ouvir a partir de cada

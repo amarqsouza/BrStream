@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — Auto DJ: seleção por categoria, regras de separação, clockwheels
 // e categoria de emergência (seções 7.2 a 7.4).

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // PAL (seção 11.2): a linguagem — sintaxe Pascal sem diferenciar maiúsculas,
 // tipos, comandos, rotinas, funções utilitárias e erros com linha e coluna.

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — filtros biquad (fórmulas do "Audio EQ Cookbook", R. Bristow-Johnson)
 // e o crossover Linkwitz-Riley de 4ª ordem. Sem alocação: seguros no callback.

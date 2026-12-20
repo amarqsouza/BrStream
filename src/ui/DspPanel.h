@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — painel DSP (seção 13.2): cada bloco com bypass, parâmetros e
 // medidores de redução de ganho; presets incluídos e do usuário.

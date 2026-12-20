@@ -161,6 +161,18 @@ tools/          preparo da máquina, traduções, Icecast local, teste em chroot
 deploy.sh       compila, instala, confere e remove
 ```
 
+## Contribuir
+
+Correções, melhorias e revisões de tradução são bem-vindas. Veja
+[CONTRIBUTING.md](CONTRIBUTING.md): toda contribuição precisa do aceite do
+[Termo de Licença de Contribuição](CLA.md).
+
 ## Licença
 
-GPL-3.0-or-later. Veja [LICENSE](LICENSE).
+Copyright © 2026 Anderson Marques.
+
+O BrStream é software livre, distribuído sob a GNU General Public License,
+versão 3 ou posterior (GPL-3.0-or-later). Veja [LICENSE](LICENSE).
+
+O autor também pode licenciar o BrStream sob outros termos, inclusive
+comerciais. Para isso, fale com amarqsouza@hotmail.com.

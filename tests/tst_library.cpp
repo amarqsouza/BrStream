@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Banco e biblioteca (seção 6): migrações, faixas, categorias, análise vs.
 // pontos editados, histórico/CSV, fila salva (recuperação), estado e vinhetas.

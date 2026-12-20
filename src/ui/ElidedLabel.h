@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — rótulo de uma linha que encurta o texto com "…" quando falta
 // largura (títulos e artistas das faixas). O texto inteiro fica na dica.

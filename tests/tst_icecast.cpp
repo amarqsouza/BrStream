@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Encoder MP3 → Icecast local (instância própria em 127.0.0.1): metadados,
 // ouvinte contínuo durante as transições e reconexão após reiniciar o servidor.

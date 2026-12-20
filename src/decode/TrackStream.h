@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Anderson Marques <amarqsouza@hotmail.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // BrStream — fluxo de uma faixa: uma thread decodifica e enche um ring buffer
 // bem à frente (≥ 10 s); o callback de áudio só lê dele.
