@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=BrStream
+GenericName=Radio Automation
+GenericName[pt_BR]=Automação de rádio
+Comment=Play, schedule and stream a radio station
+Comment[pt_BR]=Toque, programe e transmita uma rádio
+Exec=brstream %F
+Icon=brstream
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=radio;broadcast;automation;stream;icecast;shoutcast;jingles;playlist;
+Keywords[pt_BR]=rádio;transmissão;automação;streaming;icecast;shoutcast;vinhetas;playlist;
+MimeType=audio/x-mpegurl;audio/mpegurl;application/vnd.apple.mpegurl;audio/x-scpls;
+StartupWMClass=brstream

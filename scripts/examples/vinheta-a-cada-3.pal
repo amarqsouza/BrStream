@@ -1,0 +1,4 @@
+{ A cada 3 músicas tocadas, uma vinheta (a menos tocada) vai para o topo. }
+PAL.Loop := True;
+PAL.WaitForPlayCount(3);
+Cat['Vinhetas'].QueueTop(smLRP, NoRules);

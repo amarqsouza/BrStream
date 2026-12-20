@@ -1,0 +1,9 @@
+{ Registra cada música que entra no ar no log do script (para o ECAD, por exemplo). }
+var Faixa;
+
+PAL.Loop := True;
+PAL.WaitForPlayCount(1);
+Faixa := AutoPlayer.CurTrack;
+if Faixa <> nil then
+  WriteLn(FormatDateTime('dd/mm/yyyy hh:nn:ss', Now) + ' | ' + Faixa.Artist + ' - ' + Faixa.Title +
+          ' | ' + IntToStr(Faixa.Duration div 1000) + ' s');

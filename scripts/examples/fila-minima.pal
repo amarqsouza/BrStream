@@ -1,0 +1,11 @@
+{ Mantém pelo menos 5 músicas na fila do Auto DJ, com as regras de separação. }
+const Minimo = 5;
+
+PAL.Loop := True;
+while Queue.Count < Minimo do
+  if not Cat['Músicas'].QueueBottom(smLRP, EnforceRules) then
+  begin
+    WriteLn('Nenhuma música disponível pelas regras agora');
+    Break;
+  end;
+PAL.WaitForQueue(Minimo - 1);

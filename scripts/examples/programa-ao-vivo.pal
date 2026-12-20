@@ -1,0 +1,18 @@
+{ Programa ao vivo: às 19 h o Auto DJ sai, o Player 2 (com a abertura do
+  programa) entra no ar com crossfader suave; depois de 1 hora o Auto DJ volta. }
+const Inicio = '19:00:00';
+const DuracaoMin = 60;
+var Fim : DateTime;
+
+PAL.Loop := True;
+PAL.WaitForTime(Inicio);
+AutoDJ.Enabled := False;
+Player2.Output := opMainStream;
+Player2.Play;
+Mixer.CrossfadeTo(1, 3000);
+Fim := Now + DuracaoMin / (24 * 60);
+WriteLn('No ar: programa ao vivo até ' + FormatDateTime('hh:nn', Fim));
+PAL.WaitForTime(Fim);
+Mixer.CrossfadeTo(0, 3000);
+AutoDJ.Enabled := True;
+WriteLn('Auto DJ de volta');

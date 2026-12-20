@@ -1,0 +1,20 @@
+# Dependências de compilação do BrStream (Debian 13 "trixie").
+# Um pacote por linha. Usado por tools/dev-setup.sh e por deploy.sh build.
+cmake
+g++
+pkg-config
+qt6-base-dev
+qt6-tools-dev
+qt6-tools-dev-tools
+qt6-l10n-tools
+qt6-svg-dev
+libqt6sql6-sqlite
+libjack-jackd2-dev
+libavformat-dev
+libavcodec-dev
+libavutil-dev
+libswresample-dev
+libmp3lame-dev
+libshout-dev
+libtag-dev
+libebur128-dev

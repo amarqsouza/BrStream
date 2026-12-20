@@ -1,0 +1,9 @@
+#!/bin/sh
+# BrStream no Br OS: hook do live-build (config/hooks/normal/), roda dentro do chroot.
+# Antes de gerar a ISO, copie a dist/ do BrStream (gerada por ./deploy.sh build) para
+#   config/includes.chroot/opt/brstream-dist/
+# O deploy.sh de dentro dela instala o programa e as dependências; qualquer falha
+# interrompe a geração da ISO. Depois a pasta pode ser apagada.
+set -e
+/opt/brstream-dist/deploy.sh
+rm -rf /opt/brstream-dist

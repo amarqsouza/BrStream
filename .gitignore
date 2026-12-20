@@ -1,0 +1,18 @@
+# Pastas de compilação (cmake -B build, build-rel, build-release...)
+build/
+build-*/
+
+# Gerada pelo ./deploy.sh build (binário pronto para instalar)
+dist/
+
+# Especificação do projeto: fica fora do repositório
+specs.md
+
+# Editores e ferramentas
+*.user
+CMakeLists.txt.user*
+.vscode/
+.idea/
+.cache/
+compile_commands.json
+__pycache__/

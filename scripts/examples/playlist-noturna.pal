@@ -1,0 +1,10 @@
+{ À meia-noite a fila do Auto DJ troca pela playlist da madrugada. }
+const Momento = '00:00:00';
+const Arquivo = '/home/radio/playlists/madrugada.m3u8';
+
+PAL.Loop := True;
+PAL.WaitForTime(Momento);
+if Queue.LoadPlaylist(Arquivo, True) then
+  WriteLn('Playlist da madrugada carregada: ', Queue.Count, ' faixas')
+else
+  WriteLn('Não consegui abrir ' + Arquivo);

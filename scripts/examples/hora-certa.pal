@@ -1,0 +1,9 @@
+{ Hora certa: na virada de cada hora, uma vinheta da categoria
+  'Hora Certa' entra no topo da fila e toca logo em seguida. }
+const Momento = 'XX:00:00';
+
+PAL.Loop := True;
+PAL.WaitForTime(Momento);
+Cat['Hora Certa'].QueueTop(smLRP, NoRules);
+AutoPlayer.FadeToNext;
+WriteLn('Hora certa: ' + FormatDateTime('hh:nn', Now));

@@ -1,0 +1,613 @@
+1	microphone
+2	music note
+3	bell
+4	applause
+5	clock
+6	air horn
+7	star
+8	heart
+9	lightning
+10	megaphone
+11	headphones
+12	radio
+13	smile
+14	drum
+15	fanfare
+16	weather
+17	news
+18	traffic
+19	phone
+20	play
+21	siren
+22	XML error at line %1: %2
+23	not a Qt .ts file
+24	invalid .qm file
+25	BrStream
+26	Could not start audio:\n%1\n\nStarting without a sound card.
+27	This build has no media libraries: it only plays WAV files and has no sound card (null audio). Install the dependencies and rebuild for the full program.
+28	Circular playlist reference ignored: %1
+29	Playlist nesting too deep: %1
+30	Could not read %1: %2
+31	Invalid .brpl file %1: %2
+32	Unsupported format: %1
+33	Go on air?
+34	Don't ask again
+35	Remove event
+36	Remove the selected event?
+37	Event
+38	Next
+39	When
+40	Action
+41	If missed
+42	Add…
+43	Edit…
+44	Remove
+45	Run now
+46	every day at %1
+47	%1 at %2
+48	on %1 at %2
+49	[P]every %n minute(s)
+50	Player %1: %2
+51	all
+52	run
+53	skip
+54	New clockwheel
+55	Name:
+56	Rename clockwheel
+57	%1 (copy)
+58	Delete clockwheel
+59	Delete "%1"? Its hours in the weekly grid go back to the default.
+60	Editor
+61	Weekly grid
+62	New…
+63	Rename…
+64	Duplicate
+65	Delete
+66	Use as default
+67	Add category…
+68	Add playlist…
+69	Simulate hour
+70	Use now for
+71	 min
+72	until changed
+73	Back to the grid
+74	Start
+75	Title
+76	Duration
+77	From
+78	Apply to selected hours
+79	Clear (use default)
+80	Playlist: %1 (first %2)
+81	Playlist: %1
+82	(category removed)
+83	 — own rules
+84	 — no separation
+85	%1 (default)
+86	Nothing to play: check the slots and the categories.
+87	[P]%n item(s), %1 of audio
+88	default
+89	Now: %1
+90	Now: no clockwheel (Auto DJ uses the emergency category)
+91	 — forced until %1
+92	 — forced until changed
+93	Save preset
+94	Preset name:
+95	Preset:
+96	Save as…
+97	1. Equalizer
+98	2. AGC (slow leveling)
+99	3. Multiband compressor
+100	4. Final limiter
+101	Target
+102	Max. gain
+103	Release
+104	Bands
+105	Crossovers
+106	Threshold
+107	Ratio
+108	Attack
+109	Makeup
+110	Reduction
+111	Ceiling
+112	Peak
+113	Low shelf
+114	High shelf
+115	gain %1 dB
+116	Encoder
+117	Start with "Start all"
+118	HE-AAC: install the fdkaac package
+119	Icecast 2
+120	SHOUTcast v1
+121	Use TLS
+122	List in public directories
+123	Name
+124	Format
+125	Bitrate
+126	Server type
+127	Host
+128	Port
+129	Mountpoint
+130	User
+131	Password
+132	Station name
+133	Genre
+134	Description
+135	Website
+136	%1 kbps
+137	Remove encoder
+138	Remove the selected encoder?
+139	Encoders
+140	Server
+141	Status
+142	Rate
+143	Connected
+144	Configure…
+145	Stop
+146	Start all
+147	Stop all
+148	stopped
+149	on air
+150	connecting
+151	retrying: %1
+152	standby
+153	Listeners: %1 (peak %2)
+154	Encoder %1
+155	Load a playlist
+156	Insert a track at the top of the queue
+157	Insert a track from a category at the top of the queue
+158	Play a track now
+159	Switch the clockwheel
+160	Turn Auto DJ on
+161	Turn Auto DJ off
+162	Start an encoder
+163	Stop an encoder
+164	Start recording
+165	Stop recording
+166	Run a PAL script
+167	Nothing (reminder only)
+168	Enabled
+169	Every day
+170	On these days of the week
+171	Once, on a date
+172	Every N minutes
+173	Run if missed (program was closed)
+174	Player 1
+175	Player 2
+176	Browse…
+177	Replace the queue (otherwise add to the end)
+178	Start playing
+179	Interrupt (cut) instead of crossfading
+180	Repeat
+181	Time
+182	Date
+183	Days
+184	Every
+185	Player
+186	File
+187	Item
+188	For
+189	Recording folder
+190	Playlist
+191	Playlists (*.m3u *.m3u8 *.pls *.brpl)
+192	PAL script
+193	PAL scripts (*.pal)
+194	Track
+195	(the folder in the settings)
+196	PAL scripts arrive in a later version; until then the event is only logged.
+197	All encoders
+198	ERROR
+199	SILENCE ON AIR
+200	CONNECTING
+201	ON AIR
+202	STANDBY
+203	STUDIO ONLY
+204	OFF
+205	connected
+206	retrying
+207	%1 — %2, %3 kbps, connected for %4 min
+208	No encoder running. Click to configure.
+209	The system clock is not synchronized (NTP). The schedule depends on it.
+210	Export history
+211	CSV (*.csv)
+212	Export CSV…
+213	Source
+214	Artist
+215	Listeners
+216	language not found: %1
+217	Import folder…
+218	Import files…
+219	Verify library
+220	Search title, artist, album…
+221	All tracks
+222	[P]%n track(s)
+223	Import folder
+224	Import files or playlists
+225	Audio and playlists (%1)
+226	[P]%n file(s) missing. Folder to search for moved files:
+227	%1 file(s) relocated, %2 still missing.
+228	Add to Player 1 queue
+229	Add to Player 2 queue
+230	Preview (monitoring card)
+231	Stop preview
+232	Edit track…
+233	Add to category
+234	Remove from this category
+235	Remove from library
+236	[P]Remove %n track(s) from the library? The files stay on disk.
+237	Category
+238	Music
+239	Jingle
+240	Commercial
+241	Voice
+242	Sound effect
+243	Other
+244	No crossfade (hard cut)
+245	Color…
+246	Type
+247	Color
+248	New category…
+249	New subcategory…
+250	Edit category…
+251	Delete category
+252	Delete the category? The tracks stay in the library.
+253	All levels
+254	Info and above
+255	Warnings and errors
+256	Errors only
+257	Files from outside the library
+258	Import them into the library ("Avulsas") or just play them?
+259	Import
+260	Just play
+261	Automation
+262	Live presenter
+263	Compact
+264	Save layout
+265	Profile name:
+266	About BrStream
+267	<b>BrStream %1</b><br>Radio automation for Linux.<br>License: GPL-3.0-or-later.
+268	Open translations folder
+269	&File
+270	Add files to Player %1…
+271	Open playlist in Player %1…
+272	Languages
+273	Export settings and database…
+274	&Quit
+275	&Library
+276	Import files or playlist…
+277	&Automation
+278	Auto DJ
+279	&Broadcast
+280	Record to file
+281	&Tools
+282	Settings…
+283	&Windows
+284	Layouts
+285	Save current layout as…
+286	&Help
+287	Mixer
+288	Voice FX
+289	Jingles
+290	Library
+291	Playlists
+292	History
+293	Log
+294	Auto DJ: on (Player %1)
+295	Auto DJ: off
+296	No encoder
+297	%1 | engine CPU %2% | underruns %3 | xruns %4
+298	Broadcast
+299	Could not start the encoder: %1
+300	Recording
+301	Export settings and database
+302	Archive (*.tar.gz)
+303	Export
+304	Backup saved to %1
+305	Player %1: %2 (at %3)
+306	Recovery
+307	These tracks were interrupted. Resume them where they stopped?\n\n%1
+308	Player %1 is not going to the stream. Switch it back to "Main card + Streaming"?
+309	Quit BrStream
+310	Audio is playing or on the air. Quit anyway?
+311	Encoders…
+312	Stop all encoders
+313	Start all encoders
+314	Air processing (DSP)
+315	Schedule
+316	Clockwheels
+317	Encoders: %1 of %2 on air — listeners: %3 (peak %4)
+318	Scripts
+319	Crossfader: double-click to center
+320	Linear curve
+321	Smooth curve
+322	Fast cut
+323	Crossfader also on monitors
+324	SFX
+325	Mic
+326	Line
+327	Master
+328	Stream
+329	Main
+330	center
+331	P2 %1
+332	P1 %1
+333	NO OUTPUT — card disconnected
+334	MONITOR — %1
+335	NO OUTPUT
+336	This source is playing. Put it on the air now?
+337	Playlist to load when the queue ends
+338	Play
+339	Pause
+340	Listen
+341	While held, also plays on the default monitoring card (does not change the output)
+342	Loop: off
+343	Loop: track
+344	Loop: queue
+345	Open playlist…
+346	Save queue as playlist…
+347	When the queue ends:
+348	Continue on Player %1
+349	Restart the queue
+350	Load a playlist…
+351	When this player starts, fade out Player %1 in
+352	Add files
+353	Add folder
+354	Open playlist
+355	Replace the current queue or add to the end?
+356	Replace
+357	Add to the end
+358	Save queue as playlist
+359	M3U8 playlist (*.m3u8);;BrStream playlist (*.brpl)
+360	Save playlist
+361	Intro %1
+362	(stopped)
+363	Next: %1
+364	[P]%n track(s), %1 — ends at %2
+365	Search playlists…
+366	Recent
+367	Refresh
+368	Tracks
+369	Modified
+370	Add to Player 1
+371	Add to Player 2
+372	(none)
+373	Rename playlist
+374	Could not rename the file.
+375	%1 (copy %2)
+376	Delete (to the trash)
+377	Delete playlist
+378	Move "%1" to the trash?
+379	Remove selected
+380	Schedule…
+381	Playlist %1
+382	on time
+383	+%1 late
+384	-%1 early
+385	%1 (not found)
+386	On air (locked)
+387	Loaded for the next transition (locked)
+388	[P]%n item(s)
+389	Time marker
+390	Label (e.g. "12:00 — Top of the hour")
+391	Lock (automation won't remove)
+392	Move to Player %1
+393	Copy to Player %1
+394	Insert time marker…
+395	Shuffle
+396	Clear queue
+397	Undo
+398	Redo
+399	New script
+400	Open script
+401	PAL scripts (*.pal);;All files (*)
+402	Remove script
+403	Remove the script from the list? The file stays on disk.
+404	Open…
+405	Start with the program
+406	Save
+407	Check syntax
+408	Script output (WriteLn) and errors
+409	{ %1 }\n\nWriteLn('Hello from %1');\n
+410	Could not save %1
+411	Saved
+412	Syntax OK
+413	Line %1, column %2: %3
+414	running
+415	waiting
+416	finished
+417	error
+418	Settings
+419	General
+420	Audio
+421	Broadcast and recording
+422	24 hours (14:05:32)
+423	12 hours AM/PM (2:05:32 PM)
+424	Show the date under the clock
+425	Import into the library ("Avulsas")
+426	Play without adding to the library
+427	Ask on every drop
+428	After a crash, resume the interrupted tracks automatically
+429	…
+430	Playlists folder
+431	Clock format
+432	Files dropped from outside the library
+433	First available card
+434	Main card
+435	Studio speakers / return (air processing only on the stream)
+436	FM transmitter feed (main card also processed)
+437	Ask before putting a playing source on the air
+438	Linear
+439	Logarithmic
+440	S-curve
+441	Default monitoring card
+442	The main card feeds
+443	Crossfade between tracks
+444	Fade-out curve
+445	Fade-in curve
+446	Auto DJ feeds
+447	Keep at least
+448	Emergency category (Auto DJ on, nothing to play)
+449	Same title every
+450	Same artist every
+451	Same album every
+452	always connected
+453	 s
+454	Beep on the monitoring card on ERROR or SILENCE ON AIR
+455	Start a new file every hour
+456	Keep streaming silence with both players stopped for
+457	Silence-on-air alert after
+458	Title sent to the server
+459	Text for jingles and commercials
+460	Recordings folder
+461	Default clockwheel (hours without one in the weekly grid)
+462	Clockwheel slots and the weekly grid are edited in the Clockwheels panel.
+463	Custom image
+464	Images (*.png *.svg *.jpg)
+465	Search icons…
+466	Custom image…
+467	File:
+468	Listen on the monitoring card
+469	Background color…
+470	No color
+471	Shortcut:
+472	Duck the music while playing
+473	Stop the other jingles
+474	Loop
+475	Clear button
+476	Longer than 30 s: it will play from disk, not from RAM.
+477	(no file)
+478	Page %1
+479	Rename page
+480	Export jingle board
+481	Jingle board (*.brfx)
+482	Import jingle board
+483	Editing
+484	Cancel
+485	Edit the jingle board
+486	Rows × columns:
+487	New page
+488	Rename
+489	Remove page
+490	Export…
+491	Import…
+492	Random
+493	Least recently played
+494	Weighted
+495	In order
+496	Category queue (all before repeating)
+497	Clockwheel slot
+498	Track from a category
+499	Saved playlist
+500	Own separation rules (otherwise the global ones)
+501	Enforce separation
+502	whole playlist
+503	first 
+504	Method
+505	Player %1: file failed while playing; skipped
+506	Player %1: skipped %2 (%3)
+507	unknown audio backend: %1
+508	Audio: %1, %2 Hz, %3 frames
+509	Underrun on player %1 (slow disk?)
+510	Auto DJ: %1
+511	Audio engine restarted by the watchdog
+512	Audio engine down: %1
+513	Main card + Streaming
+514	Streaming only
+515	Monitor: %1
+516	No output
+517	Monitor card "%1" disconnected: source muted (it will NOT go on air)
+518	Monitor card "%1" is back
+519	[P]%n item(s) not found; they will be skipped
+520	Unsupported files ignored: %1
+521	File found at a new location: %1
+522	[P]%n file(s) not found: %1
+523	[P]%n file(s) not found in the playlist
+524	Event: %1
+525	Event "%1": no track available in the category
+526	Event "%1": clockwheel not found
+527	Neutral
+528	Light music
+529	Loud pop
+530	install the fdkaac package
+531	format not available: %1
+532	Encoder "%1" (%2 %3 kbps) → %4
+533	encoder not found
+534	Encoder %1 %2 kbps → %3
+535	Clockwheel: back to the weekly grid
+536	[P]Clockwheel "%1" for %n minute(s)
+537	Clockwheel "%1" until changed
+538	Event "%1": %2
+539	Track editor
+540	Cue in
+541	Intro end
+542	Fade out
+543	Cue out
+544	▶ Listen
+545	■ Stop
+546	Album
+547	Year
+548	Rotation weight
+549	Categories
+550	Plays
+551	Last played
+552	Only while pressed
+553	Mic output:
+554	Duck the music when the mic opens
+555	Gate (below -50 dBFS doesn't hold the ducking)
+556	Ducking depth:
+557	Don't duck
+558	Gain
+559	MIC OPEN
+560	Mic closed
+561	unexpected character '%1'
+562	comment not closed
+563	string not closed
+564	invalid character code
+565	'%1' is already declared
+566	end of script
+567	expected %1 but found %2
+568	a name
+569	a statement
+570	cannot assign to this expression
+571	use ':=' to assign
+572	an expression
+573	ranges in sets are not supported
+574	[P](%n line(s) suppressed: too much output)
+575	invalid output '%1'
+576	LoopMode goes from 0 to 2
+577	category not found: '%1'
+578	there is no encoder %1
+579	invalid time '%1' (use HH:MM:SS, XX:00:00 or +00:05:00)
+580	error at line %1
+581	Script "%1": %2
+582	cannot open %1
+583	script not found
+584	'%1' takes %2 argument(s), got %3
+585	'%1' takes %2 to %3 arguments, got %4
+586	type mismatch: cannot assign %1 to %2
+587	'%1' is not an object
+588	%1 has no member '%2'
+589	unknown variable '%1'
+590	Exit with a value only inside a function
+591	'%1' is a constant
+592	cannot assign %1.%2
+593	index %1 out of range
+594	'not' needs a Boolean
+595	'-' needs a number
+596	a set can only be used with 'in'
+597	%1 cannot be indexed
+598	this value cannot be indexed
+599	this cannot be called
+600	unknown name '%1'
+601	too many nested calls (endless recursion?)
+602	argument %1 of '%2' must be a variable
+603	'in' needs a set like [1, 2, 3]
+604	operation needs numbers (got %1 and %2)
+605	division by zero
+606	'and', 'or' and 'xor' need Booleans
+607	objects can only be compared with = and <>
+608	cannot compare %1 with %2
+609	invalid operation
+610	'%1' is not a valid integer
+611	'%1' is not a valid number
+612	'%1' needs a variable
+613	invalid date

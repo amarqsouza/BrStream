@@ -1,0 +1,11 @@
+{ A rádio sai do ar à meia-noite e volta às 6 da manhã. }
+const Liga = '06:00:00';
+const Desliga = '00:00:00';
+
+PAL.Loop := True;
+PAL.WaitForTime(Liga);
+Encoders.StartAll;
+WriteLn('Encoders ligados');
+PAL.WaitForTime(Desliga);
+Encoders.StopAll;
+WriteLn('Encoders desligados');

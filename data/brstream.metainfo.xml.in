@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright BrStream contributors -->
+<component type="desktop-application">
+  <id>brstream</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>BrStream</name>
+  <summary>Radio automation for Linux</summary>
+  <summary xml:lang="pt-BR">Automação de rádio para Linux</summary>
+  <description>
+    <p>
+      BrStream runs a radio station: two players with their own queues and crossfade,
+      Auto DJ with categories, clockwheels and separation rules, a jingle board, live
+      microphone with ducking, air processing (EQ, AGC, multiband compressor and limiter)
+      and several simultaneous encoders (MP3, AAC-LC, HE-AAC) to Icecast and SHOUTcast.
+    </p>
+    <p xml:lang="pt-BR">
+      O BrStream opera uma rádio: dois players com fila própria e crossfade, Auto DJ com
+      categorias, clockwheels e regras de separação, quadro de vinhetas, microfone ao vivo
+      com ducking, processamento de ar (equalizador, AGC, compressor multibanda e limitador)
+      e vários encoders ao mesmo tempo (MP3, AAC-LC, HE-AAC) para Icecast e SHOUTcast.
+    </p>
+    <ul>
+      <li>Drag and drop between queues, playlists (m3u, m3u8, pls and its own .brpl)</li>
+      <li xml:lang="pt-BR">Arrastar e soltar entre filas, playlists (m3u, m3u8, pls e o .brpl próprio)</li>
+      <li>Event scheduler and PAL scripts</li>
+      <li xml:lang="pt-BR">Agenda de eventos e scripts PAL</li>
+      <li>Runs on JACK or PipeWire, with monitoring cards and pre-listen</li>
+      <li xml:lang="pt-BR">Roda sobre JACK ou PipeWire, com placas de monitoramento e pré-escuta</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">brstream.desktop</launchable>
+  <icon type="stock">brstream</icon>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+  </categories>
+  <keywords>
+    <keyword>radio</keyword>
+    <keyword>broadcast</keyword>
+    <keyword>automation</keyword>
+    <keyword>icecast</keyword>
+  </keywords>
+  <provides>
+    <binary>brstream</binary>
+  </provides>
+  <developer>
+    <name>BrStream</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@BRS_VERSION@" date="@BRS_RELEASE_DATE@"/>
+  </releases>
+</component>
