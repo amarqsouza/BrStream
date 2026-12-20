@@ -391,7 +391,7 @@ para quem caiu num idioma que não lê) lista os idiomas encontrados, com o nome
 nativo e a porcentagem traduzida. Um clique troca o idioma na hora, sem
 reiniciar.
 
-O BrStream vem com 13 idiomas: inglês, português do Brasil (revisados),
+O BrStream vem com 12 idiomas: inglês, português do Brasil (revisados),
 chinês simplificado, hindi, espanhol, francês, bengali, russo, indonésio,
 alemão, japonês e marathi (estes marcados para revisão por falantes nativos).
 
