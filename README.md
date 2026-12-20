@@ -1,4 +1,5 @@
 # BrStream
+<<<<<<< HEAD
 
 Automação de rádio para Linux. O BrStream toca a programação em dois players
 com fila própria, mistura com crossfade, coloca vinhetas e microfone no ar,
@@ -176,3 +177,6 @@ versão 3 ou posterior (GPL-3.0-or-later). Veja [LICENSE](LICENSE).
 
 O autor também pode licenciar o BrStream sob outros termos, inclusive
 comerciais. Para isso, fale com amarqsouza@hotmail.com.
+=======
+Software de automação de rádio online profissional, porém, amigável a iniciantes.
+>>>>>>> refs/remotes/origin/main
