@@ -68,6 +68,9 @@ int main(int argc, char **argv)
     QCoreApplication::setOrganizationName(QStringLiteral("brstream"));
     QCoreApplication::setApplicationName(QStringLiteral("brstream"));
     QCoreApplication::setApplicationVersion(QStringLiteral(BRSTREAM_VERSION));
+    // No Wayland, o KDE liga a janela ao atalho (e ao ícone) por este nome.
+    if (!headless)
+        QGuiApplication::setDesktopFileName(QStringLiteral(BRSTREAM_APP_ID));
 
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("BrStream — radio automation"));

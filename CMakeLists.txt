@@ -4,6 +4,9 @@ cmake_minimum_required(VERSION 3.25)
 
 file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/deploy/VERSION" BRS_VERSION LIMIT_COUNT 1)
 project(BrStream VERSION ${BRS_VERSION} LANGUAGES CXX)
+# ID do app (AppStream, .desktop, ícone e app_id do Wayland). O executável e as
+# pastas de dados continuam "brstream".
+set(BRS_APP_ID io.github.amarqsouza.BrStream)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -30,6 +33,7 @@ add_compile_options(-Wall -Wextra -Wno-unused-parameter)
 option(BRS_DEV_LOCALES "Ler as traduções também da pasta do código-fonte" ON)
 add_compile_definitions(
   BRSTREAM_VERSION="${PROJECT_VERSION}"
+  BRSTREAM_APP_ID="${BRS_APP_ID}"
   BRSTREAM_PREFIX="${CMAKE_INSTALL_PREFIX}"
   QT_NO_KEYWORDS
 )
@@ -70,15 +74,15 @@ file(GLOB BRS_EXAMPLES ${CMAKE_CURRENT_SOURCE_DIR}/scripts/examples/*.pal)
 install(FILES ${BRS_EXAMPLES} DESTINATION ${BRS_SHARE}/scripts/examples)
 file(GLOB BRS_DOCS ${CMAKE_CURRENT_SOURCE_DIR}/docs/*.md)
 install(FILES ${BRS_DOCS} DESTINATION ${BRS_SHARE}/manual)
-install(FILES data/brstream.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/brstream.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+install(FILES data/${BRS_APP_ID}.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/${BRS_APP_ID}.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 string(TIMESTAMP BRS_RELEASE_DATE "%Y-%m-%d" UTC)
 set(BRS_VERSION_STR ${PROJECT_VERSION})
-file(READ data/brstream.metainfo.xml.in BRS_METAINFO)
+file(READ data/${BRS_APP_ID}.metainfo.xml.in BRS_METAINFO)
 string(REPLACE "@BRS_VERSION@" "${PROJECT_VERSION}" BRS_METAINFO "${BRS_METAINFO}")
 string(REPLACE "@BRS_RELEASE_DATE@" "${BRS_RELEASE_DATE}" BRS_METAINFO "${BRS_METAINFO}")
-file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/brstream.metainfo.xml "${BRS_METAINFO}")
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/brstream.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/${BRS_APP_ID}.metainfo.xml "${BRS_METAINFO}")
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${BRS_APP_ID}.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 # PNGs de 16 a 512 px gerados do SVG (Qt SVG).
 set(BRS_ICON_SIZES 16 22 24 32 48 64 128 256 512)
 if(TARGET Qt6::Svg)
@@ -86,14 +90,18 @@ if(TARGET Qt6::Svg)
   target_link_libraries(brs_render_icon PRIVATE Qt6::Gui Qt6::Svg)
   set(BRS_ICON_PNGS)
   foreach(s ${BRS_ICON_SIZES})
-    list(APPEND BRS_ICON_PNGS ${CMAKE_CURRENT_BINARY_DIR}/hicolor/${s}x${s}/apps/brstream.png)
+    list(APPEND BRS_ICON_PNGS ${CMAKE_CURRENT_BINARY_DIR}/hicolor/${s}x${s}/apps/${BRS_APP_ID}.png)
   endforeach()
   add_custom_command(OUTPUT ${BRS_ICON_PNGS}
-    COMMAND brs_render_icon ${CMAKE_CURRENT_SOURCE_DIR}/data/brstream.svg ${CMAKE_CURRENT_BINARY_DIR}/hicolor ${BRS_ICON_SIZES}
-    DEPENDS brs_render_icon data/brstream.svg
+    COMMAND brs_render_icon ${CMAKE_CURRENT_SOURCE_DIR}/data/${BRS_APP_ID}.svg ${CMAKE_CURRENT_BINARY_DIR}/hicolor ${BRS_ICON_SIZES}
+    DEPENDS brs_render_icon data/${BRS_APP_ID}.svg
     COMMENT "Gerando os PNGs do ícone")
   add_custom_target(brs_icons ALL DEPENDS ${BRS_ICON_PNGS})
-  install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/hicolor DESTINATION ${CMAKE_INSTALL_DATADIR}/icons)
+  # Só os PNGs gerados agora: a pasta de build pode ter sobras de nomes antigos.
+  foreach(s ${BRS_ICON_SIZES})
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/hicolor/${s}x${s}/apps/${BRS_APP_ID}.png
+            DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${s}x${s}/apps)
+  endforeach()
 else()
   message(WARNING "Qt6 Svg não encontrado: os PNGs do ícone não serão gerados")
 endif()

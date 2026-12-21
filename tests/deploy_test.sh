@@ -56,11 +56,10 @@ check "install termina sem erro" "run_root '$t/dist/deploy.sh' install --prefix 
 check "binário instalado e executável" "[[ -x '$P/bin/brstream' ]]"
 check "binário roda sem sessão gráfica" "env -i PATH=/usr/bin:/bin '$P/bin/brstream' --version | grep -q 'brstream 0.1'"
 check "acha as traduções do prefixo" "env -i PATH=/usr/bin:/bin '$P/bin/brstream' --list-languages | grep -q '^pt_BR	100	.*$P/share/brstream/locales/'"
-check ".desktop válido" "desktop-file-validate '$P/share/applications/brstream.desktop'"
-check "ícones de 16 a 512 e SVG" "for s in 16 22 24 32 48 64 128 256 512; do [[ -f '$P/share/icons/hicolor/'\${s}x\${s}'/apps/brstream.png' ]] || exit 1; done; [[ -f '$P/share/icons/hicolor/scalable/apps/brstream.svg' ]]"
-check "metainfo sem erros (só os avisos do ID/página)" \
-  "! appstreamcli validate --no-net '$P/share/metainfo/brstream.metainfo.xml' 2>&1 | grep -E '^E:' && \
-   [[ \$(appstreamcli validate --no-net '$P/share/metainfo/brstream.metainfo.xml' 2>&1 | grep -cE '^W:') -le 2 ]]"
+check ".desktop válido" "desktop-file-validate '$P/share/applications/io.github.amarqsouza.BrStream.desktop'"
+check "ícones de 16 a 512 e SVG" "for s in 16 22 24 32 48 64 128 256 512; do [[ -f '$P/share/icons/hicolor/'\${s}x\${s}'/apps/io.github.amarqsouza.BrStream.png' ]] || exit 1; done; [[ -f '$P/share/icons/hicolor/scalable/apps/io.github.amarqsouza.BrStream.svg' ]]"
+check "metainfo sem erros nem avisos" \
+  "! appstreamcli validate --no-net '$P/share/metainfo/io.github.amarqsouza.BrStream.metainfo.xml' 2>&1 | grep -E '^[EW]:'"
 check "manual, exemplos e modelo de tradução" "[[ -f '$P/share/brstream/manual/pal.md' && -f '$P/share/brstream/scripts/examples/hora-certa.pal' && -f '$P/share/brstream/locales/brstream_template.ts' ]]"
 check "manifesto gravado" "[[ -f '$P/share/brstream/install-manifest.txt' ]]"
 check "apt-get não interativo com a dependência que faltava" "grep -q 'install -y --no-install-recommends brstream-pacote-de-teste-inexistente' '$t/apt-calls.log'"

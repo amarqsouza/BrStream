@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2026 Anderson Marques <amarqsouza@hotmail.com> -->
 <component type="desktop-application">
-  <id>brstream</id>
+  <id>io.github.amarqsouza.BrStream</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>BrStream</name>
@@ -29,8 +29,11 @@
       <li xml:lang="pt-BR">Roda sobre JACK ou PipeWire, com placas de monitoramento e pré-escuta</li>
     </ul>
   </description>
-  <launchable type="desktop-id">brstream.desktop</launchable>
-  <icon type="stock">brstream</icon>
+  <launchable type="desktop-id">io.github.amarqsouza.BrStream.desktop</launchable>
+  <icon type="stock">io.github.amarqsouza.BrStream</icon>
+  <url type="homepage">https://github.com/amarqsouza/BrStream</url>
+  <url type="bugtracker">https://github.com/amarqsouza/BrStream/issues</url>
+  <url type="vcs-browser">https://github.com/amarqsouza/BrStream</url>
   <categories>
     <category>AudioVideo</category>
     <category>Audio</category>
@@ -44,7 +47,11 @@
   <provides>
     <binary>brstream</binary>
   </provides>
-  <developer>
+  <!-- ID provisório das versões anteriores à 0.1.0 publicada. -->
+  <replaces>
+    <id>brstream</id>
+  </replaces>
+  <developer id="io.github.amarqsouza">
     <name>Anderson Marques</name>
   </developer>
   <content_rating type="oars-1.1"/>
