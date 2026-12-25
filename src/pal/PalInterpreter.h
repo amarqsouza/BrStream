@@ -24,6 +24,8 @@ public:
     virtual ~Hooks() = default;
     // Chamado a cada instrução: conta a fatia, cede a vez, para.
     virtual void step(Interpreter &) {}
+    // Pilha quase no fim: o script para com erro em vez de derrubar o programa.
+    virtual bool stackLow() const { return false; }
     virtual void writeLine(const QString &) {}
     // Espera (Sleep / funções de espera do PAL): suspende a corrotina.
     virtual void sleepMs(Interpreter &, int64_t) {}
@@ -67,6 +69,7 @@ private:
         const Routine *routine = nullptr; // nullptr = programa principal
     };
 
+    void checkStack(SrcPos at) const;
     Flow exec(const Stmt &s);
     Flow execList(const StmtList &l);
     Value eval(const Expr &e);

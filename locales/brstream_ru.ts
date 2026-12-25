@@ -96,6 +96,12 @@
         <translation>Ошибка XML в строке %1: %2</translation>
     </message>
     <message>
+        <source>BrStream is already open with this data folder:
+%1</source>
+        <translation>BrStream уже открыт с этой папкой данных:
+%1</translation>
+    </message>
+    <message>
         <source>not a Qt .ts file</source>
         <translation>это не файл .ts Qt</translation>
     </message>
@@ -2497,6 +2503,29 @@ WriteLn(&apos;Привет от %1&apos;);
     </message>
 </context>
 <context>
+    <name>brs::StandardButtons</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Да</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Нет</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Сохранить</translation>
+    </message>
+</context>
+<context>
     <name>brs::Station</name>
     <message>
         <source>Player %1: file failed while playing; skipped</source>
@@ -2673,6 +2702,14 @@ WriteLn(&apos;Привет от %1&apos;);
     <message>
         <source>Line input &quot;%1&quot; is back</source>
         <translation>Линейный вход «%1» снова доступен</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; is back</source>
+        <translation>Основная карта «%1» снова доступна</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; disconnected: there is no sound on it (the streaming goes on)</source>
+        <translation>Основная карта «%1» отключена: на ней нет звука (стриминг продолжается)</translation>
     </message>
 </context>
 <context>
@@ -2993,6 +3030,10 @@ WriteLn(&apos;Привет от %1&apos;);
     <message>
         <source>unknown name &apos;%1&apos;</source>
         <translation>неизвестное имя «%1»</translation>
+    </message>
+    <message>
+        <source>too many nested levels</source>
+        <translation>слишком много уровней вложенности</translation>
     </message>
     <message>
         <source>too many nested calls (endless recursion?)</source>

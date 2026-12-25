@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "engine/AudioBackend.h"
+#include "engine/DeviceNamer.h"
 
 typedef struct _jack_client jack_client_t;
 typedef struct _jack_port jack_port_t;
@@ -34,30 +35,32 @@ public:
     // O servidor caiu (callback de shutdown): o watchdog deve reconectar.
     bool serverGone() const { return m_serverGone.load(); }
 
-    // Liga main_out às portas físicas de saída (padrão: as duas primeiras).
     // Desligado = "não religar automaticamente" (ligações manuais no qpwgraph).
     void setAutoConnect(bool on) override { m_autoConnect = on; }
-    bool connectMainToPhysical();
     // Portas físicas de reprodução (para a lista de placas, seção 5.3).
     QStringList physicalPlaybackPorts() const;
 
     QList<AudioDevice> playbackDevices() const override;
     bool setMainDevice(const QString &deviceId) override;
+    void restoreDevices() override;
     bool assignMonitor(int slot, const QString &deviceId) override;
     // Portas físicas de captura (microfones e entradas de linha).
     QStringList physicalCapturePorts() const;
     QList<AudioDevice> captureDevices() const override;
     bool setInputDevice(AudioInput which, const QString &deviceId) override;
-    // O que está ligado a mic_in_L/R ou line_in_L/R agora (para os testes).
-    QStringList inputConnections(AudioInput which) const;
+    // O que está ligado a mic_in_L/R ou line_in_L/R agora, e a main_out_L/R (para os testes).
+    QStringList inputConnections(AudioInput which) const { return connections(inputPorts(which)); }
+    QStringList mainConnections() const { return connections(m_mainOut); }
 
 private:
     static int processCb(unsigned nframes, void *arg);
     static void shutdownCb(void *arg);
     static int xrunCb(void *arg);
     static void portRegCb(uint32_t port, int registered, void *arg);
-    bool connectPair(jack_port_t *const ports[2], const QString &deviceId);
-    bool syncInputPair(jack_port_t *const ports[2], const QStringList &sources);
+    static QStringList portsOf(const QList<AudioDevice> &devices, const QString &deviceId);
+    bool syncPair(jack_port_t *const ports[2], const QStringList &others);
+    void restorePair(jack_port_t *const ports[2], const QString &deviceId, bool firstIfEmpty);
+    QStringList connections(jack_port_t *const ports[2]) const;
     int process(unsigned nframes) noexcept;
 
     QString m_clientName;
@@ -69,6 +72,8 @@ private:
     jack_port_t *m_lineIn[2]{};
     std::atomic<jack_port_t *> m_monOut[kMaxMonitors][2]{};
     QString m_mainDevice;
+    std::array<QString, kMaxMonitors> m_monDevice;
+    mutable DeviceNamer m_playbackNames, m_captureNames;
     std::array<QString, kNumInputs> m_inputDevice;
     jack_port_t *const *inputPorts(AudioInput which) const { return which == AudioInput::Mic ? m_micIn : m_lineIn; }
     int m_rate = 48000;

@@ -53,6 +53,7 @@
 #include "ui/ScriptsPanel.h"
 #include "ui/EncodersPanel.h"
 #include "ui/TrackEditor.h"
+#include "ui/StandardButtons.h"
 #include "ui/VoiceFxPanel.h"
 
 namespace brs {
@@ -60,6 +61,7 @@ namespace brs {
 MainWindow::MainWindow(Station &station, Logger *logger, QWidget *parent)
     : QMainWindow(parent), m_station(station), m_logger(logger)
 {
+    StandardButtons::install();
     setObjectName(QStringLiteral("BrStreamMain"));
     setDockNestingEnabled(true);
     setDockOptions(QMainWindow::AnimatedDocks | QMainWindow::AllowNestedDocks | QMainWindow::AllowTabbedDocks);
@@ -181,6 +183,7 @@ void MainWindow::showInitial()
         showMaximized();
     else
         show();
+    m_station.announceMissingDevices();
 }
 
 void MainWindow::showEvent(QShowEvent *e)

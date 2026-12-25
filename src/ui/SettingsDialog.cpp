@@ -19,6 +19,7 @@
 #include <QVBoxLayout>
 
 #include "app/Station.h"
+#include "ui/InputSelector.h"
 
 namespace brs {
 
@@ -91,8 +92,15 @@ QWidget *SettingsDialog::audioTab()
         m_mainDevice->addItem(d.name, d.id);
         m_monitorDevice->addItem(d.name, d.id);
     }
-    m_mainDevice->setCurrentIndex(std::max(0, m_mainDevice->findData(m_station.mainDevice())));
-    m_monitorDevice->setCurrentIndex(std::max(0, m_monitorDevice->findData(m_station.monitorDevice())));
+    // A placa escolhida que está desligada continua na lista: abrir as Configurações e
+    // clicar em OK não pode trocá-la por outra.
+    const auto choose = [](QComboBox *c, const QString &id) {
+        if (!id.isEmpty() && c->findData(id) < 0)
+            c->addItem(InputSelector::tr("%1 (unplugged)").arg(id), id);
+        c->setCurrentIndex(std::max(0, c->findData(id)));
+    };
+    choose(m_mainDevice, m_station.mainDevice());
+    choose(m_monitorDevice, m_station.monitorDevice());
     m_mainUse = new QComboBox(w);
     m_mainUse->addItem(tr("Studio speakers / return (air processing only on the stream)"), QStringLiteral("studio"));
     m_mainUse->addItem(tr("FM transmitter feed (main card also processed)"), QStringLiteral("transmitter"));

@@ -466,7 +466,7 @@ void LibraryPanel::categoryMenu(const QPoint &pos)
 void LibraryPanel::dragEnterEvent(QDragEnterEvent *e)
 {
     if (e->mimeData()->hasUrls() && !e->mimeData()->hasFormat(mime::kTracks))
-        e->acceptProposedAction();
+        mime::acceptCopy(e);
 }
 
 void LibraryPanel::dropEvent(QDropEvent *e)
@@ -476,7 +476,7 @@ void LibraryPanel::dropEvent(QDropEvent *e)
         if (u.isLocalFile())
             paths << u.toLocalFile();
     m_station.importer().importFiles(Importer::expand(paths), currentCategory());
-    e->acceptProposedAction();
+    mime::acceptCopy(e);
 }
 
 } // namespace brs

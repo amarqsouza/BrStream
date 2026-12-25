@@ -81,6 +81,14 @@ void Interpreter::needArgs(const std::vector<Value> *args, size_t min, size_t ma
                          : QCoreApplication::translate("brs::pal", "'%1' takes %2 to %3 arguments, got %4").arg(name).arg(min).arg(max).arg(n));
 }
 
+// O limite de chamadas (kMaxDepth) não basta sozinho: cada chamada gasta mais ou
+// menos pilha conforme os blocos e as expressões aninhados dentro dela.
+void Interpreter::checkStack(SrcPos at) const
+{
+    if (m_hooks.stackLow())
+        error(at, QCoreApplication::translate("brs::pal", "too many nested calls (endless recursion?)"));
+}
+
 void Interpreter::tick(SrcPos p)
 {
     m_pos = p;
@@ -194,6 +202,7 @@ Interpreter::Flow Interpreter::execList(const StmtList &l)
 
 Interpreter::Flow Interpreter::exec(const Stmt &s)
 {
+    checkStack(s.pos);
     tick(s.pos);
     switch (s.kind) {
     case Stmt::Kind::Empty: return Flow::Normal;
@@ -342,6 +351,7 @@ std::vector<Value> Interpreter::evalArgs(const Expr &call)
 
 Value Interpreter::eval(const Expr &e)
 {
+    checkStack(e.pos);
     switch (e.kind) {
     case Expr::Kind::Literal: return e.literal;
     case Expr::Kind::Name: return evalName(e, nullptr, nullptr);

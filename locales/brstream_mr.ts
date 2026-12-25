@@ -96,6 +96,12 @@
         <translation>ओळ %1 वर XML त्रुटी: %2</translation>
     </message>
     <message>
+        <source>BrStream is already open with this data folder:
+%1</source>
+        <translation>या डेटा फोल्डरसह BrStream आधीच उघडे आहे:
+%1</translation>
+    </message>
+    <message>
         <source>not a Qt .ts file</source>
         <translation>ही Qt .ts फाइल नाही</translation>
     </message>
@@ -2490,6 +2496,29 @@ WriteLn(&apos;%1 कडून नमस्कार&apos;);
     </message>
 </context>
 <context>
+    <name>brs::StandardButtons</name>
+    <message>
+        <source>OK</source>
+        <translation>ठीक आहे</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करा</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>होय(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>नाही(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>जतन करा</translation>
+    </message>
+</context>
+<context>
     <name>brs::Station</name>
     <message>
         <source>Player %1: file failed while playing; skipped</source>
@@ -2662,6 +2691,14 @@ WriteLn(&apos;%1 कडून नमस्कार&apos;);
     <message>
         <source>Line input &quot;%1&quot; is back</source>
         <translation>लाइन इनपुट &quot;%1&quot; परत आले</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; is back</source>
+        <translation>मुख्य कार्ड &quot;%1&quot; परत आले</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; disconnected: there is no sound on it (the streaming goes on)</source>
+        <translation>मुख्य कार्ड &quot;%1&quot; विलग: त्यावर आवाज नाही (स्ट्रीमिंग सुरू आहे)</translation>
     </message>
 </context>
 <context>
@@ -2981,6 +3018,10 @@ WriteLn(&apos;%1 कडून नमस्कार&apos;);
     <message>
         <source>unknown name &apos;%1&apos;</source>
         <translation>अज्ञात नाव &apos;%1&apos;</translation>
+    </message>
+    <message>
+        <source>too many nested levels</source>
+        <translation>खूप जास्त नेस्टेड स्तर</translation>
     </message>
     <message>
         <source>too many nested calls (endless recursion?)</source>

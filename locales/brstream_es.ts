@@ -96,6 +96,12 @@
         <translation>Error XML en la línea %1: %2</translation>
     </message>
     <message>
+        <source>BrStream is already open with this data folder:
+%1</source>
+        <translation>BrStream ya está abierto con esta carpeta de datos:
+%1</translation>
+    </message>
+    <message>
         <source>not a Qt .ts file</source>
         <translation>no es un archivo .ts de Qt</translation>
     </message>
@@ -2490,6 +2496,29 @@ WriteLn(&apos;Hola desde %1&apos;);
     </message>
 </context>
 <context>
+    <name>brs::StandardButtons</name>
+    <message>
+        <source>OK</source>
+        <translation>Aceptar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Sí</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;No</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+</context>
+<context>
     <name>brs::Station</name>
     <message>
         <source>Player %1: file failed while playing; skipped</source>
@@ -2662,6 +2691,14 @@ WriteLn(&apos;Hola desde %1&apos;);
     <message>
         <source>Line input &quot;%1&quot; is back</source>
         <translation>La entrada de línea «%1» volvió</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; is back</source>
+        <translation>La tarjeta principal «%1» volvió</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; disconnected: there is no sound on it (the streaming goes on)</source>
+        <translation>Tarjeta principal «%1» desconectada: no sale sonido por ella (el streaming continúa)</translation>
     </message>
 </context>
 <context>
@@ -2981,6 +3018,10 @@ WriteLn(&apos;Hola desde %1&apos;);
     <message>
         <source>unknown name &apos;%1&apos;</source>
         <translation>nombre desconocido «%1»</translation>
+    </message>
+    <message>
+        <source>too many nested levels</source>
+        <translation>demasiados niveles anidados</translation>
     </message>
     <message>
         <source>too many nested calls (endless recursion?)</source>

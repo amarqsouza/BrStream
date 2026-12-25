@@ -30,7 +30,12 @@ bool isPlaylistFile(const QString &path);
 // Lê uma lista. Caminhos relativos são resolvidos pela pasta da lista.
 bool load(const QString &path, std::vector<PlaylistItem> &items, QString *error = nullptr);
 
-// Grava .m3u8 com #EXTINF. Caminhos dentro da pasta da lista ficam relativos (seção 7.5).
+// Um nome digitado pelo usuário como nome de arquivo: a "/" criaria uma pasta (ou falharia).
+QString fileNameFor(const QString &name);
+
+// Grava no formato da extensão: .pls, ou .m3u8 com #EXTINF para o resto. Caminhos dentro da
+// pasta da lista ficam relativos (seção 7.5).
+bool save(const QString &path, const std::vector<PlaylistItem> &items, QString *error = nullptr);
 bool saveM3u8(const QString &path, const std::vector<PlaylistItem> &items, QString *error = nullptr);
 
 // Caminho como deve ser gravado numa lista que fica em `listDir`.

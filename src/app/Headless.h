@@ -17,6 +17,7 @@ struct HeadlessOptions {
     QStringList encoders;  // formato:kbps:url (repetível): mp3, aac, heaac, heaacv2
     int bitrateKbps = 128;
     QString audio = QStringLiteral("jack");
+    bool connectCards = true; // --no-connect: não liga as saídas às placas
     int durationSec = 0;   // 0 = até ser interrompido
     QString reportPath;    // JSON com as métricas, reescrito a cada 10 s
     bool loop = true;      // recoloca as fontes quando a fila acaba

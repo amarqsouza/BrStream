@@ -70,7 +70,7 @@ private Q_SLOTS:
         Collector c(rt);
         const int bad = rt.start(QStringLiteral("ruim"), QStringLiteral("WriteLn('antes');\nSleep(50);\nWriteLn(1 div 0);\nWriteLn('depois');"));
         const int good = rt.start(QStringLiteral("bom"), QStringLiteral("Sleep(200); WriteLn('ok');"));
-        QVERIFY(QTest::qWaitFor([&] { return rt.state(good) == State::Finished; }, 2000));
+        QVERIFY(QTest::qWaitFor([&] { return c.states[good] == State::Finished; }, 2000));
         QCOMPARE(rt.state(bad), State::Error);
         QCOMPARE(rt.errorText(bad), QString("3:11 division by zero"));
         QCOMPARE(c.lines[bad], QStringList{"antes"});
@@ -117,7 +117,7 @@ private Q_SLOTS:
         QTest::qWait(100);
         QCOMPARE(rt.state(id), State::Waiting);
         waitTarget = 3;
-        QVERIFY(QTest::qWaitFor([&] { return rt.state(id) == State::Finished; }, 1000));
+        QVERIFY(QTest::qWaitFor([&] { return c.states[id] == State::Finished; }, 1000));
         QCOMPARE(c.lines[id].value(1), QString("liberado"));
         // Laço do PAL: o script recomeça do topo (variáveis zeradas).
         const int lp = rt.start(QStringLiteral("loop"), QStringLiteral(
@@ -154,8 +154,38 @@ private Q_SLOTS:
         Collector c(rt);
         const int ok = rt.start(QStringLiteral("ok"), QStringLiteral(
             "function S(n : Integer) : Integer; begin if n = 0 then Result := 0 else Result := n + S(n - 1); end;\nWriteLn(S(150));"));
-        QVERIFY(QTest::qWaitFor([&] { return rt.state(ok) == State::Finished; }, 2000));
+        QVERIFY(QTest::qWaitFor([&] { return c.states[ok] == State::Finished; }, 2000));
         QCOMPARE(c.lines[ok], QStringList{"11325"});
+    }
+
+    // Cada chamada gasta muita pilha (blocos aninhados): antes das 200 chamadas, o
+    // script para com erro, e o programa segue.
+    void heavyStackUseIsAnErrorNotACrash()
+    {
+        QString heavy = QStringLiteral("procedure P(n : Integer); var i : Integer; begin ");
+        for (int i = 0; i < 200; ++i)
+            heavy += QStringLiteral("if n >= 0 then begin for i := 1 to 1 do begin ");
+        heavy += QStringLiteral("P(n + 1); ");
+        for (int i = 0; i < 200; ++i)
+            heavy += QStringLiteral("end; end; ");
+        heavy += QStringLiteral("end;\nP(0);");
+        PalRuntime rt;
+        const int id = rt.start(QStringLiteral("pesado"), heavy);
+        QVERIFY(id > 0);
+        QVERIFY(QTest::qWaitFor([&] { return rt.state(id) == State::Error || rt.state(id) == State::Finished; }, 10000));
+        QCOMPARE(rt.state(id), State::Error);
+        QVERIFY(rt.errorText(id).contains(QStringLiteral("endless recursion")));
+        // Uma soma comprida (mas possível) roda até o fim.
+        Collector sum(rt);
+        const int longSum = rt.start(QStringLiteral("soma"), QStringLiteral("WriteLn(1") + QStringLiteral("+1").repeated(4000) + QStringLiteral(");"));
+        QVERIFY(longSum > 0);
+        QVERIFY(QTest::qWaitFor([&] { return sum.states[longSum] == State::Finished; }, 5000));
+        QCOMPARE(sum.lines[longSum], QStringList{"4001"});
+        // E o próximo script roda normalmente.
+        Collector c(rt);
+        const int ok = rt.start(QStringLiteral("ok"), QStringLiteral("WriteLn('vivo');"));
+        QVERIFY(QTest::qWaitFor([&] { return c.states[ok] == State::Finished; }, 2000));
+        QCOMPARE(c.lines[ok], QStringList{"vivo"});
     }
 
     // Fechar o programa com scripts em laço, esperando e chamando a thread principal.

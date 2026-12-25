@@ -164,6 +164,13 @@ private Q_SLOTS:
         QCOMPARE(run(QStringLiteral("{ sem fim")).value(0), QString("ERRO 1:1 comment not closed"));
         QCOMPARE(run(QStringLiteral("var i : Integer;\ni = 3;")).value(0), QString("ERRO 2:3 use ':=' to assign"));
         QVERIFY(run(QStringLiteral("procedure P; begin P; end;\nP;")).value(0).contains(QStringLiteral("endless recursion")));
+        // Aninhamento exagerado é erro de sintaxe, não estouro de pilha.
+        QCOMPARE(run(QStringLiteral("WriteLn(") + QString(400, QLatin1Char('(')) + QStringLiteral("7") + QString(400, QLatin1Char(')'))
+                     + QStringLiteral(");")).value(0), QString("7"));
+        QVERIFY(run(QStringLiteral("WriteLn(") + QString(100000, QLatin1Char('(')) + QStringLiteral("7")).value(0)
+                    .contains(QStringLiteral("too many nested levels")));
+        QVERIFY(run(QStringLiteral("WriteLn(1") + QStringLiteral("+1").repeated(100000) + QStringLiteral(");")).value(0)
+                    .contains(QStringLiteral("too many nested levels")));
         QCOMPARE(run(QStringLiteral("const C = 1;\nC := 2;")).value(0), QString("ERRO 2:1 'C' is a constant"));
         QCOMPARE(run(QStringLiteral("WriteLn(IntToStr(1, 2));")).value(0),
                  QString("ERRO 1:9 'IntToStr' takes 1 argument(s), got 2"));

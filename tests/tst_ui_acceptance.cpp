@@ -8,6 +8,7 @@
 #include <QAbstractButton>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QDialogButtonBox>
 #include <QDropEvent>
 #include <QGroupBox>
 #include <QInputDialog>
@@ -17,8 +18,11 @@
 #include <QLabel>
 #include <QStandardItemModel>
 #include <QStatusBar>
+#include <QStyleOptionComboBox>
+#include <QThread>
 #include <QLineEdit>
 #include <QMenuBar>
+#include <QMessageBox>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QToolButton>
@@ -57,6 +61,8 @@
 #include "ui/SfxPanel.h"
 #include "ui/VoiceFxPanel.h"
 #include "ui/WaveformView.h"
+#include "ui/LibraryPanel.h"
+#include "ui/SettingsDialog.h"
 
 using namespace brs;
 using namespace brs::test;
@@ -433,6 +439,186 @@ private Q_SLOTS:
         mgr.apply(QStringLiteral("en"));
         rig.wait(50);
         QCOMPARE(p1->playButton()->toolTip(), QString("Play"));
+    }
+
+    // O watchdog reinicia um motor parado, mas não quando foi o programa inteiro que parou
+    // (janela sendo montada, volta da suspensão).
+    void watchdogNeedsARealStall()
+    {
+        UiRig rig;
+        Station &s = *rig.station;
+        auto *backend = static_cast<NullBackend *>(s.backend());
+        rig.wait(300);
+        backend->setStalled(true);
+        rig.wait(100); // o vigia vê o último ciclo: daqui em diante, nada mudou no motor
+        QThread::msleep(2400);
+        rig.wait(300);
+        backend->setStalled(false);
+        rig.wait(300);
+        QCOMPARE(s.watchdogRestarts(), 0);
+        backend->setStalled(true);
+        QVERIFY(rig.waitFor([&] { return s.watchdogRestarts() > 0; }, 4000));
+        backend->setStalled(false);
+    }
+
+    // Abrir as Configurações e clicar em OK com a placa desligada trocava a placa escolhida.
+    void settingsKeepTheUnpluggedCard()
+    {
+        UiRig rig;
+        Station &s = *rig.station;
+        auto *backend = static_cast<NullBackend *>(s.backend());
+        const AudioDevice onboard{QStringLiteral("onboard"), QStringLiteral("Placa onboard"), {}};
+        backend->setFakeDevices({onboard, AudioDevice{QStringLiteral("usb"), QStringLiteral("Mesa USB"), {}}});
+        rig.wait(50);
+        s.setMainDevice(QStringLiteral("usb"));
+        s.setMonitorDevice(QStringLiteral("usb"));
+        backend->setFakeDevices({onboard});
+        rig.wait(50);
+        SettingsDialog dlg(s);
+        auto *buttons = dlg.findChild<QDialogButtonBox *>();
+        QVERIFY(buttons);
+        buttons->button(QDialogButtonBox::Ok)->click(); // é o clique que grava, não o accept()
+        QCOMPARE(s.mainDevice(), QStringLiteral("usb"));
+        QCOMPARE(s.monitorDevice(), QStringLiteral("usb"));
+    }
+
+    // Placa principal desligada: muda, com aviso, sem passar para outra; volta sozinha.
+    void mainCardUnpluggedAndBack()
+    {
+        UiRig rig;
+        Station &s = *rig.station;
+        auto *backend = static_cast<NullBackend *>(s.backend());
+        QStringList messages;
+        connect(&s, &Station::message, this, [&](const QString &level, const QString &text) { messages << level + QLatin1Char(':') + text; });
+        const AudioDevice onboard{QStringLiteral("onboard"), QStringLiteral("Placa onboard"), {}};
+        const AudioDevice usb{QStringLiteral("usb"), QStringLiteral("Mesa USB"), {}};
+        backend->setFakeDevices({onboard, usb});
+        rig.wait(50);
+        s.setMainDevice(QStringLiteral("usb"));
+        QCOMPARE(backend->mainDevice(), QStringLiteral("usb"));
+        backend->setFakeDevices({onboard});
+        rig.wait(50);
+        QCOMPARE(backend->mainDevice(), QString());
+        QVERIFY(s.mainDeviceMissing());
+        QCOMPARE(messages.filter(QStringLiteral("warning:")).filter(QStringLiteral("Main card \"usb\"")).size(), 1);
+        backend->setFakeDevices({onboard}); // outra mudança qualquer não repete o aviso
+        rig.wait(50);
+        QCOMPARE(messages.filter(QStringLiteral("Main card")).size(), 1);
+        s.announceMissingDevices(); // o que a janela pede ao abrir
+        QCOMPARE(messages.filter(QStringLiteral("Main card")).size(), 2);
+        backend->setFakeDevices({onboard, usb});
+        rig.wait(50);
+        QCOMPARE(backend->mainDevice(), QStringLiteral("usb"));
+        QVERIFY(!s.mainDeviceMissing());
+        QCOMPARE(messages.filter(QStringLiteral("info:")).filter(QStringLiteral("Main card \"usb\"")).size(), 1);
+        // "Primeira disponível" nunca está ausente.
+        s.setMainDevice(QString());
+        QCOMPARE(backend->mainDevice(), QStringLiteral("onboard"));
+        QVERIFY(!s.mainDeviceMissing());
+    }
+
+    // Sim, Não e Cancelar no idioma do BrStream, e não no do Qt ou do sistema.
+    void standardButtonsFollowTheLanguage()
+    {
+        UiRig rig;
+        LanguageManager mgr({qEnvironmentVariable("BRS_SOURCE_DIR") + QStringLiteral("/locales")}, rig.dir.filePath(QStringLiteral("u")));
+        QSet<QString> yes;
+        for (const LanguageInfo &l : mgr.scan()) {
+            QVERIFY(mgr.apply(l.code));
+            QMessageBox box(QMessageBox::Question, QString(), QStringLiteral("?"),
+                            QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel | QMessageBox::Save | QMessageBox::Ok, rig.window.get());
+            box.show();
+            const auto text = [&](QMessageBox::StandardButton b) { return box.button(b)->text(); };
+            const auto want = [](const char *src) { return QCoreApplication::translate("brs::StandardButtons", src); };
+            QTRY_COMPARE(text(QMessageBox::Yes), want("&Yes")); // a troca de idioma chega pela fila de eventos
+            QCOMPARE(text(QMessageBox::No), want("&No"));
+            QCOMPARE(text(QMessageBox::Cancel), want("Cancel"));
+            QCOMPARE(text(QMessageBox::Save), want("Save"));
+            QVERIFY2(l.code == QLatin1String("en") || text(QMessageBox::Yes) != QLatin1String("&Yes"), qPrintable(l.code));
+            for (const auto b : {QMessageBox::Yes, QMessageBox::Cancel, QMessageBox::Save})
+                QVERIFY2(box.button(b)->width() >= box.button(b)->fontMetrics().horizontalAdvance(text(b).remove(QLatin1Char('&'))),
+                         qPrintable(l.code + QLatin1Char(' ') + text(b)));
+            yes.insert(text(QMessageBox::Yes));
+        }
+        QVERIFY(yes.size() >= 9); // idiomas diferentes, textos diferentes
+        // Com a janela aberta, a troca também vale.
+        QVERIFY(mgr.apply(QStringLiteral("pt_BR")));
+        QDialogButtonBox open(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+        open.show();
+        QCOMPARE(open.button(QDialogButtonBox::Cancel)->text(), QStringLiteral("Cancelar"));
+        QVERIFY(mgr.apply(QStringLiteral("de")));
+        QTRY_COMPARE(open.button(QDialogButtonBox::Cancel)->text(), QStringLiteral("Abbrechen"));
+        mgr.apply(QStringLiteral("en"));
+    }
+
+    // Uma "/" no nome do preset de DSP não pode virar pasta.
+    void dspPresetNameWithSlash()
+    {
+        UiRig rig(false);
+        Station &s = *rig.station;
+        DspParams p = s.dspParams();
+        p.eqOn = !p.eqOn;
+        s.setDspParams(p);
+        QString err;
+        QVERIFY2(s.saveDspPreset(QStringLiteral("Rock/Pop"), &err), qPrintable(err));
+        QVERIFY(s.dspPresetNames().contains(QStringLiteral("Rock_Pop")));
+        p.eqOn = !p.eqOn;
+        s.setDspParams(p);
+        QVERIFY(s.loadDspPreset(QStringLiteral("Rock_Pop")));
+        QCOMPARE(s.dspParams().eqOn, !p.eqOn);
+        QVERIFY(s.deleteDspPreset(QStringLiteral("Rock_Pop")));
+    }
+
+    // O nome comprido de uma placa não pode tomar o lugar da faixa "NO AR".
+    void longCardNameKeepsTheBand()
+    {
+        UiRig rig;
+        rig.window->resize(1366, 768);
+        rig.wait(50);
+        OutputSelector *o = rig.window->playerPanel(0)->outputSelector();
+        const int before = o->band()->width();
+        static_cast<NullBackend *>(rig.station->backend())
+            ->setFakeDevices({AudioDevice{QStringLiteral("onboard"), QStringLiteral("onboard"), {}},
+                              AudioDevice{QStringLiteral("GA106 High Definition Audio Controller Estéreo digital (HDMI)"),
+                                          QStringLiteral("GA106 High Definition Audio Controller Estéreo digital (HDMI)"), {}}});
+        rig.wait(100);
+        QVERIFY(o->combo()->count() >= 4);
+        QVERIFY2(o->band()->width() >= before - 2,
+                 qPrintable(QStringLiteral("faixa: %1 px antes, %2 px depois").arg(before).arg(o->band()->width())));
+    }
+
+    // Com o Shift, o sistema propõe mover. Aceitar "mover" deixa o gerenciador de arquivos
+    // livre para apagar o original: a resposta é sempre copiar.
+    void shiftDropIsStillACopy()
+    {
+        UiRig rig;
+        QMimeData md;
+        md.setUrls({QUrl::fromLocalFile(rig.wav(QStringLiteral("shift.wav")))});
+        for (QWidget *w : {static_cast<QWidget *>(rig.window->playerPanel(0)), static_cast<QWidget *>(rig.window->library())}) {
+            QDragEnterEvent enter(QPoint(5, 5), Qt::CopyAction | Qt::MoveAction, &md, Qt::LeftButton, Qt::ShiftModifier);
+            QApplication::sendEvent(w, &enter);
+            QVERIFY(enter.isAccepted());
+            QDropEvent drop(QPointF(5, 5), Qt::CopyAction | Qt::MoveAction, &md, Qt::LeftButton, Qt::ShiftModifier);
+            QCOMPARE(drop.proposedAction(), Qt::MoveAction);
+            QApplication::sendEvent(w, &drop);
+            QVERIFY(drop.isAccepted());
+            QCOMPARE(drop.dropAction(), Qt::CopyAction);
+        }
+    }
+
+    // Importar muitas músicas não pode segurar a interface.
+    void bigImportKeepsTheUiAlive()
+    {
+        UiRig rig;
+        QStringList files;
+        for (int i = 0; i < 400; ++i)
+            files << rig.wav(QStringLiteral("imp/%1.wav").arg(i, 3, 10, QLatin1Char('0')), 300 + i, 300);
+        rig.wait(100);
+        Responsiveness ui;
+        rig.station->importer().importFiles(files, -1);
+        QVERIFY(rig.waitFor([&] { return rig.station->importer().pending() == 0; }, 60000));
+        qInfo("importação de 400 faixas: maior pausa da interface %lld ms", (long long)ui.maxGap);
+        QVERIFY2(ui.maxGap < 200, qPrintable(QString::number(ui.maxGap)));
     }
 
     // Aceite das saídas: Player 2 no ar, Player 1 no monitor; placa removida → mudo.
@@ -1042,6 +1228,20 @@ private Q_SLOTS:
                 QVERIFY2(QCoreApplication::translate("brs::MainWindow", "&File") != QStringLiteral("&File") ||
                              code == QLatin1String("en"), qPrintable(code));
             // Botões, caixas e rótulos visíveis da janela: nada menor que o texto pede.
+            // Caixas de seleção: qualquer uma das opções tem de caber. As de placas ficam de
+            // fora, porque encurtam o nome de propósito.
+            for (QComboBox *c : rig.window->findChildren<QComboBox *>()) {
+                if (!c->isVisible() || c->isEditable() || c->sizeAdjustPolicy() == QComboBox::AdjustToMinimumContentsLengthWithIcon
+                    || c->maximumWidth() < QWIDGETSIZE_MAX)
+                    continue;
+                QStyleOptionComboBox opt;
+                opt.initFrom(c);
+                opt.editable = false;
+                const int room = c->style()->subControlRect(QStyle::CC_ComboBox, &opt, QStyle::SC_ComboBoxEditField, c).width();
+                for (int i = 0; i < c->count(); ++i)
+                    if (const int need = c->fontMetrics().horizontalAdvance(c->itemText(i)); need > room + 1)
+                        cut << QStringLiteral("%1: opção \"%2\" %3 < %4").arg(code, c->itemText(i)).arg(room).arg(need);
+            }
             for (QWidget *w : rig.window->findChildren<QWidget *>()) {
                 if (!w->isVisible() || w->width() <= 0)
                     continue;

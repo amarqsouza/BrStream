@@ -100,6 +100,29 @@ private Q_SLOTS:
         QVERIFY(!m3u.settings.has_value());
     }
 
+    // O caminho que o painel de playlists usa ao editar ou acrescentar.
+    void appendToPls()
+    {
+        QTemporaryDir tmp;
+        const QString d = tmp.path(), list = d + QStringLiteral("/radio.pls");
+        std::vector<QueueEntry> q(1);
+        touch(d + QStringLiteral("/a.mp3"));
+        touch(d + QStringLiteral("/b.mp3"));
+        q[0].path = d + QStringLiteral("/a.mp3");
+        QVERIFY(savePlaylistEntries(list, q));
+        PlaylistLoad pl;
+        QVERIFY(loadPlaylistEntries(list, pl, {}, 1));
+        QCOMPARE(int(pl.entries.size()), 1);
+        QueueEntry b;
+        b.path = d + QStringLiteral("/b.mp3");
+        pl.entries.push_back(b);
+        QVERIFY(savePlaylistEntries(list, pl.entries, pl.settings));
+        PlaylistLoad again;
+        QVERIFY(loadPlaylistEntries(list, again, {}, 1));
+        QCOMPARE(int(again.entries.size()), 2);
+        QCOMPARE(again.entries[1].path, b.path);
+    }
+
     void missingAndRelocated()
     {
         QTemporaryDir tmp;

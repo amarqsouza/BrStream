@@ -96,6 +96,12 @@
         <translation>%1 行目の XML エラー: %2</translation>
     </message>
     <message>
+        <source>BrStream is already open with this data folder:
+%1</source>
+        <translation>このデータフォルダーで BrStream はすでに開いています:
+%1</translation>
+    </message>
+    <message>
         <source>not a Qt .ts file</source>
         <translation>Qt の .ts ファイルではありません</translation>
     </message>
@@ -2483,6 +2489,29 @@ WriteLn(&apos;%1 からこんにちは&apos;);
     </message>
 </context>
 <context>
+    <name>brs::StandardButtons</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>はい(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>いいえ(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+</context>
+<context>
     <name>brs::Station</name>
     <message>
         <source>Player %1: file failed while playing; skipped</source>
@@ -2651,6 +2680,14 @@ WriteLn(&apos;%1 からこんにちは&apos;);
     <message>
         <source>Line input &quot;%1&quot; is back</source>
         <translation>ライン入力「%1」が戻りました</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; is back</source>
+        <translation>メインカード「%1」が戻りました</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; disconnected: there is no sound on it (the streaming goes on)</source>
+        <translation>メインカード「%1」が切断されました: そこからは音が出ません（ストリーミングは続いています）</translation>
     </message>
 </context>
 <context>
@@ -2969,6 +3006,10 @@ WriteLn(&apos;%1 からこんにちは&apos;);
     <message>
         <source>unknown name &apos;%1&apos;</source>
         <translation>不明な名前「%1」</translation>
+    </message>
+    <message>
+        <source>too many nested levels</source>
+        <translation>入れ子の階層が深すぎます</translation>
     </message>
     <message>
         <source>too many nested calls (endless recursion?)</source>

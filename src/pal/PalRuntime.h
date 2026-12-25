@@ -52,7 +52,10 @@ public:
     static constexpr uint64_t kSlice = 100000;          // instruções por fatia
     static constexpr uint64_t kLockedSlice = 10000000;  // com LockExecution
     static constexpr std::chrono::milliseconds kSliceTime{10}; // e no máximo 10 ms por fatia
-    static constexpr size_t kStackBytes = 2 * 1024 * 1024;
+    // Só reserva de endereços: a memória é usada conforme a pilha cresce. 200 chamadas
+    // com muitos blocos aninhados passam de 3 MB em Release e de 20 MB em Debug.
+    static constexpr size_t kStackBytes = 32 * 1024 * 1024;
+    static constexpr size_t kStackMargin = 512 * 1024; // abaixo disso, o script para com erro
 
     explicit PalRuntime(QObject *parent = nullptr);
     ~PalRuntime() override;

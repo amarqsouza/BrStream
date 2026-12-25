@@ -8,6 +8,7 @@ add_library(brs_core STATIC
   engine/EngineTypes.h
   engine/AudioEngine.h engine/AudioEngine.cpp
   engine/AudioBackend.h engine/NullBackend.cpp
+  engine/DeviceNamer.h engine/DeviceNamer.cpp
   dsp/Curves.h
   dsp/SilenceDetector.h dsp/SilenceDetector.cpp
   dsp/LoudnessAnalyzer.h dsp/LoudnessAnalyzer.cpp
@@ -43,6 +44,7 @@ add_library(brs_core STATIC
   automation/PlaylistIO.h automation/PlaylistIO.cpp
   app/MediaProvider.h app/BasicMediaProvider.cpp
   app/Languages.h app/Languages.cpp
+  app/SingleInstance.h app/SingleInstance.cpp
   app/SfxBoard.h app/SfxBoard.cpp
   app/Station.h app/Station.cpp
   app/ScriptHost.h app/ScriptHost.cpp
@@ -60,6 +62,7 @@ add_library(brs_ui STATIC
   ui/WaveformView.h ui/WaveformView.cpp
   ui/OutputSelector.h ui/OutputSelector.cpp
   ui/InputSelector.h ui/InputSelector.cpp
+  ui/StandardButtons.h ui/StandardButtons.cpp
   ui/QueueModel.h ui/QueueModel.cpp
   ui/QueueView.h ui/QueueView.cpp
   ui/PlayerPanel.h ui/PlayerPanel.cpp

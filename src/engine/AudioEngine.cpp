@@ -176,6 +176,19 @@ void AudioEngine::drainCommands() noexcept
         handle(cmd);
 }
 
+// Só os players e os efeitos têm hora para soar; o microfone, a linha e a pré-escuta
+// contam sempre como soando.
+bool AudioEngine::sourceIsSilent(int s) const noexcept
+{
+    if (s == int(Source::Sfx))
+        return std::all_of(std::begin(m_sfx), std::end(m_sfx), [](const SfxVoiceRt &v) { return v.token == 0; });
+    if (s != int(Source::Player1) && s != int(Source::Player2))
+        return false;
+    const PlayerRt &pl = m_players[s == int(Source::Player1) ? 0 : 1];
+    return std::none_of(std::begin(pl.decks), std::end(pl.decks),
+                        [](const DeckRt &d) { return d.state == DeckState::Playing || d.state == DeckState::Fading; });
+}
+
 void AudioEngine::applyOutput(int s, OutputMode mode, int monitor, int rampFrames) noexcept
 {
     m_output[s] = mode;
@@ -343,8 +356,12 @@ void AudioEngine::handle(const Command &cmd) noexcept
         OutputMode mode = OutputMode(cmd.mode);
         if (s == int(Source::Preview) && outputHasStream(mode))
             mode = OutputMode::Main; // o preview nunca vai ao streaming
-        applyOutput(s, mode, cmd.monitor, m_sampleRate / 20); // 50 ms
-        updateCueRoutes(m_sampleRate / 20);
+        // A rampa de 50 ms evita o estalo do que está soando. Em silêncio, a troca é imediata:
+        // com a rampa, o começo de um play logo depois ainda sairia pela saída antiga (o que é
+        // só do monitor iria ao ar).
+        const int ramp = sourceIsSilent(s) ? 0 : m_sampleRate / 20;
+        applyOutput(s, mode, cmd.monitor, ramp);
+        updateCueRoutes(ramp);
         break;
     }
     case CommandType::SetCrossfaderOnMonitors:

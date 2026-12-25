@@ -149,6 +149,7 @@ private:
     void applySeek(int p, int d) noexcept;
     void pushEvent(const EngineEvent &ev) noexcept;
     void flushPendingReleases() noexcept;
+    bool sourceIsSilent(int s) const noexcept;
     void applyOutput(int s, OutputMode mode, int monitor, int rampFrames) noexcept;
     void meter(const float *buf, int n, MeterValues &m) noexcept;
     void renderSfx(float *out, int n) noexcept;

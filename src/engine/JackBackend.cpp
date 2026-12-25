@@ -11,25 +11,6 @@ namespace brs {
 
 namespace {
 
-// Agrupa as portas físicas pelo cliente ("Placa USB:playback_FL" → "Placa USB").
-QList<AudioDevice> groupByClient(const QStringList &ports)
-{
-    QList<AudioDevice> out;
-    for (const QString &port : ports) {
-        const QString client = port.section(QLatin1Char(':'), 0, 0);
-        auto it = std::find_if(out.begin(), out.end(), [&](const AudioDevice &d) { return d.id == client; });
-        if (it == out.end()) {
-            AudioDevice d;
-            d.id = client;
-            d.name = client;
-            out.push_back(d);
-            it = out.end() - 1;
-        }
-        it->ports << port;
-    }
-    return out;
-}
-
 QStringList physicalPorts(jack_client_t *client, unsigned long direction)
 {
     QStringList out;
@@ -97,8 +78,7 @@ bool JackBackend::start(AudioEngine *engine)
         return false;
     }
     if (m_autoConnect) {
-        if (m_mainDevice.isEmpty() || !setMainDevice(m_mainDevice))
-            connectMainToPhysical();
+        setMainDevice(m_mainDevice);
         for (int i = 0; i < kNumInputs; ++i)
             if (!m_inputDevice[size_t(i)].isEmpty())
                 setInputDevice(AudioInput(i), m_inputDevice[size_t(i)]);
@@ -106,61 +86,65 @@ bool JackBackend::start(AudioEngine *engine)
     return true;
 }
 
-QList<AudioDevice> JackBackend::playbackDevices() const { return groupByClient(physicalPlaybackPorts()); }
+QList<AudioDevice> JackBackend::playbackDevices() const { return m_playbackNames.devices(physicalPlaybackPorts()); }
 
-QList<AudioDevice> JackBackend::captureDevices() const { return groupByClient(physicalCapturePorts()); }
+QList<AudioDevice> JackBackend::captureDevices() const { return m_captureNames.devices(physicalCapturePorts()); }
+
+// As portas da placa (vazio = a placa não está ligada ao computador).
+QStringList JackBackend::portsOf(const QList<AudioDevice> &devices, const QString &deviceId)
+{
+    for (const auto &d : devices)
+        if (d.id == deviceId)
+            return d.ports;
+    return {};
+}
 
 bool JackBackend::setInputDevice(AudioInput which, const QString &deviceId)
 {
     m_inputDevice[size_t(which)] = deviceId;
     if (!m_client || !m_autoConnect)
         return true;
-    QStringList sources;
-    if (!deviceId.isEmpty()) {
-        for (const auto &d : captureDevices())
-            if (d.id == deviceId)
-                sources = d.ports;
-        if (sources.isEmpty()) {
-            syncInputPair(inputPorts(which), {}); // entrada sumiu: fica muda
-            return false;
-        }
-    }
-    return syncInputPair(inputPorts(which), sources);
+    const QStringList sources = portsOf(captureDevices(), deviceId);
+    const bool ok = syncPair(inputPorts(which), sources); // entrada que sumiu: fica muda
+    return ok && (deviceId.isEmpty() || !sources.isEmpty());
 }
 
-// Deixa cada porta de entrada ligada só à fonte desejada, sem desligar o que já
-// está certo (a lista de portas muda a cada programa que abre, e o mic não pode
-// piscar por isso). Uma fonte só (mono) vai aos dois lados.
-bool JackBackend::syncInputPair(jack_port_t *const ports[2], const QStringList &sources)
+// Deixa cada porta do par ligada só à porta desejada da placa, sem desligar o que já está
+// certo (a lista de portas muda a cada programa que abre, e o som não pode piscar por isso).
+// Uma placa mono atende os dois lados. `others` vazio = solta as duas.
+bool JackBackend::syncPair(jack_port_t *const ports[2], const QStringList &others)
 {
     if (!m_client || !ports[0] || !ports[1])
         return false;
     bool ok = true;
     for (int c = 0; c < 2; ++c) {
-        const QString want = sources.isEmpty() ? QString() : sources.value(std::min<int>(c, int(sources.size()) - 1));
+        const QByteArray want = others.isEmpty() ? QByteArray() : others.value(std::min<int>(c, int(others.size()) - 1)).toUtf8();
         const QByteArray self = jack_port_name(ports[c]);
+        const bool output = jack_port_flags(ports[c]) & JackPortIsOutput;
         bool has = false;
         if (const char **cur = jack_port_get_connections(ports[c])) {
             for (int i = 0; cur[i]; ++i) {
-                if (want == QString::fromUtf8(cur[i]))
+                if (want == cur[i])
                     has = true;
+                else if (output)
+                    jack_disconnect(m_client, self.constData(), cur[i]);
                 else
                     jack_disconnect(m_client, cur[i], self.constData());
             }
             jack_free(cur);
         }
         if (!want.isEmpty() && !has) {
-            const int r = jack_connect(m_client, want.toUtf8().constData(), self.constData());
+            const int r = output ? jack_connect(m_client, self.constData(), want.constData())
+                                 : jack_connect(m_client, want.constData(), self.constData());
             ok &= (r == 0 || r == EEXIST);
         }
     }
     return ok;
 }
 
-QStringList JackBackend::inputConnections(AudioInput which) const
+QStringList JackBackend::connections(jack_port_t *const ports[2]) const
 {
     QStringList out;
-    jack_port_t *const *ports = inputPorts(which);
     for (int c = 0; c < 2; ++c) {
         if (!m_client || !ports[c])
             continue;
@@ -173,43 +157,53 @@ QStringList JackBackend::inputConnections(AudioInput which) const
     return out;
 }
 
-bool JackBackend::connectPair(jack_port_t *const ports[2], const QString &deviceId)
-{
-    if (!m_client || !ports[0] || !ports[1])
-        return false;
-    for (int c = 0; c < 2; ++c)
-        jack_port_disconnect(m_client, ports[c]);
-    if (deviceId.isEmpty())
-        return true;
-    QStringList dst;
-    for (const auto &d : playbackDevices())
-        if (d.id == deviceId)
-            dst = d.ports;
-    if (dst.isEmpty())
-        return false;
-    bool ok = true;
-    for (int c = 0; c < 2; ++c) {
-        const QByteArray to = dst.value(std::min<int>(c, int(dst.size()) - 1)).toUtf8();
-        const int r = jack_connect(m_client, jack_port_name(ports[c]), to.constData());
-        ok &= (r == 0 || r == EEXIST);
-    }
-    return ok;
-}
-
 bool JackBackend::setMainDevice(const QString &deviceId)
 {
     m_mainDevice = deviceId;
     if (!m_client || !m_autoConnect)
         return true;
-    if (deviceId.isEmpty())
-        return connectMainToPhysical();
-    return connectPair(m_mainOut, deviceId);
+    const QList<AudioDevice> devs = playbackDevices();
+    const QStringList dst = deviceId.isEmpty() ? (devs.isEmpty() ? QStringList() : devs.first().ports) : portsOf(devs, deviceId);
+    return syncPair(m_mainOut, dst) && !dst.isEmpty();
+}
+
+void JackBackend::restoreDevices()
+{
+    if (!m_client || !m_autoConnect)
+        return;
+    restorePair(m_mainOut, m_mainDevice, true);
+    for (int slot = 0; slot < kMaxMonitors; ++slot) {
+        jack_port_t *ports[2] = {m_monOut[slot][0].load(), m_monOut[slot][1].load()};
+        if (ports[0] && !m_monDevice[size_t(slot)].isEmpty())
+            restorePair(ports, m_monDevice[size_t(slot)], false);
+    }
+}
+
+// Liga o par à placa se ele estiver solto, ou ligado só a ela mesma: as portas de uma placa
+// que volta aparecem uma a uma, e a primeira olhada pode ter visto só um lado.
+void JackBackend::restorePair(jack_port_t *const ports[2], const QString &deviceId, bool firstIfEmpty)
+{
+    const QList<AudioDevice> devs = playbackDevices();
+    QStringList current;
+    for (const QString &c : connections(ports))
+        current << c.mid(2); // sem o "L<"
+    QStringList dst = portsOf(devs, deviceId);
+    if (deviceId.isEmpty() && firstIfEmpty && !devs.isEmpty()) {
+        dst = devs.first().ports;
+        for (const auto &d : devs) // "primeira disponível": fica na que já está
+            if (!current.isEmpty() && d.ports.contains(current.first()))
+                dst = d.ports;
+    }
+    if (dst.isEmpty() || std::any_of(current.begin(), current.end(), [&](const QString &c) { return !dst.contains(c); }))
+        return;
+    syncPair(ports, dst);
 }
 
 bool JackBackend::assignMonitor(int slot, const QString &deviceId)
 {
     if (!m_client || slot < 0 || slot >= kMaxMonitors)
         return false;
+    m_monDevice[size_t(slot)] = deviceId;
     jack_port_t *ports[2] = {m_monOut[slot][0].load(), m_monOut[slot][1].load()};
     for (int c = 0; c < 2; ++c) {
         if (!ports[c]) {
@@ -220,7 +214,8 @@ bool JackBackend::assignMonitor(int slot, const QString &deviceId)
     }
     if (!m_autoConnect)
         return true;
-    return connectPair(ports, deviceId);
+    const QStringList dst = portsOf(playbackDevices(), deviceId);
+    return syncPair(ports, dst) && (deviceId.isEmpty() || !dst.isEmpty());
 }
 
 void JackBackend::portRegCb(uint32_t, int, void *arg)
@@ -253,20 +248,6 @@ void JackBackend::stop()
 QStringList JackBackend::physicalPlaybackPorts() const { return physicalPorts(m_client, JackPortIsInput); }
 
 QStringList JackBackend::physicalCapturePorts() const { return physicalPorts(m_client, JackPortIsOutput); }
-
-bool JackBackend::connectMainToPhysical()
-{
-    const QStringList phys = physicalPlaybackPorts();
-    if (phys.size() < 1)
-        return false;
-    bool ok = true;
-    for (int c = 0; c < 2; ++c) {
-        const QByteArray dst = phys.value(std::min<int>(c, int(phys.size()) - 1)).toUtf8();
-        const int r = jack_connect(m_client, jack_port_name(m_mainOut[c]), dst.constData());
-        ok &= (r == 0 || r == EEXIST);
-    }
-    return ok;
-}
 
 int JackBackend::processCb(unsigned nframes, void *arg)
 {

@@ -96,6 +96,12 @@
         <translation>पंक्ति %1 पर XML त्रुटि: %2</translation>
     </message>
     <message>
+        <source>BrStream is already open with this data folder:
+%1</source>
+        <translation>BrStream इस डेटा फ़ोल्डर के साथ पहले से खुला है:
+%1</translation>
+    </message>
+    <message>
         <source>not a Qt .ts file</source>
         <translation>Qt .ts फ़ाइल नहीं है</translation>
     </message>
@@ -2490,6 +2496,29 @@ WriteLn(&apos;%1 की ओर से नमस्ते&apos;);
     </message>
 </context>
 <context>
+    <name>brs::StandardButtons</name>
+    <message>
+        <source>OK</source>
+        <translation>ठीक है</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>हाँ(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>नहीं(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>सहेजें</translation>
+    </message>
+</context>
+<context>
     <name>brs::Station</name>
     <message>
         <source>Player %1: file failed while playing; skipped</source>
@@ -2662,6 +2691,14 @@ WriteLn(&apos;%1 की ओर से नमस्ते&apos;);
     <message>
         <source>Line input &quot;%1&quot; is back</source>
         <translation>लाइन इनपुट &quot;%1&quot; वापस आ गया</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; is back</source>
+        <translation>मुख्य कार्ड &quot;%1&quot; वापस आ गया</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; disconnected: there is no sound on it (the streaming goes on)</source>
+        <translation>मुख्य कार्ड &quot;%1&quot; अलग हो गया: उस पर कोई ध्वनि नहीं है (स्ट्रीमिंग जारी है)</translation>
     </message>
 </context>
 <context>
@@ -2981,6 +3018,10 @@ WriteLn(&apos;%1 की ओर से नमस्ते&apos;);
     <message>
         <source>unknown name &apos;%1&apos;</source>
         <translation>अज्ञात नाम &apos;%1&apos;</translation>
+    </message>
+    <message>
+        <source>too many nested levels</source>
+        <translation>बहुत अधिक नेस्टेड स्तर</translation>
     </message>
     <message>
         <source>too many nested calls (endless recursion?)</source>

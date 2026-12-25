@@ -285,6 +285,7 @@ ClockwheelPanel::ClockwheelPanel(Station &station, QWidget *parent) : QWidget(pa
     gv->addWidget(m_grid, 1);
     auto *gb = new QHBoxLayout;
     m_gridClock = new QComboBox(gridPage);
+    m_gridClock->setSizeAdjustPolicy(QComboBox::AdjustToContents); // a largura acompanha a troca de idioma
     m_gridApply = new QPushButton(gridPage);
     m_gridClear = new QPushButton(gridPage);
     gb->addWidget(m_gridClock, 1);

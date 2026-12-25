@@ -215,7 +215,7 @@ bool savePlaylistEntries(const QString &path, const std::vector<QueueEntry> &ent
         }
         return true;
     }
-    // .m3u8: só as faixas (separadores e pontos de cue não cabem no formato).
+    // .m3u8 e .pls: só as faixas (separadores e pontos de cue não cabem no formato).
     std::vector<PlaylistItem> items;
     for (const auto &e : entries) {
         if (e.isSeparator() || e.addedBy == QLatin1String("loop"))
@@ -227,7 +227,7 @@ bool savePlaylistEntries(const QString &path, const std::vector<QueueEntry> &ent
         it.durationMs = e.durationMs;
         items.push_back(it);
     }
-    return playlist::saveM3u8(path, items, error);
+    return playlist::save(path, items, error);
 }
 
 } // namespace brs

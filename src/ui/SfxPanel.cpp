@@ -125,8 +125,10 @@ void SfxButtonWidget::dragEnterEvent(QDragEnterEvent *e)
         e->ignore();
         return;
     }
-    if (e->mimeData()->hasFormat(mime::kSfxButton) || e->mimeData()->hasUrls())
+    if (e->mimeData()->hasFormat(mime::kSfxButton))
         e->acceptProposedAction();
+    else if (e->mimeData()->hasUrls())
+        mime::acceptCopy(e);
 }
 
 void SfxButtonWidget::dropEvent(QDropEvent *e)
@@ -135,14 +137,15 @@ void SfxButtonWidget::dropEvent(QDropEvent *e)
         return;
     if (e->mimeData()->hasFormat(mime::kSfxButton)) {
         m_panel->swapButtons(e->mimeData()->data(mime::kSfxButton).toInt(), m_slot);
+        e->acceptProposedAction();
     } else {
         for (const QUrl &u : e->mimeData()->urls())
             if (u.isLocalFile() && playlist::isAudioFile(u.toLocalFile())) {
                 m_panel->assignFile(m_slot, u.toLocalFile());
                 break;
             }
+        mime::acceptCopy(e);
     }
-    e->acceptProposedAction();
 }
 
 // ---- Painel -----------------------------------------------------------------

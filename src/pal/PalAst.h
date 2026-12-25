@@ -24,6 +24,7 @@ struct Expr {
     enum class Kind : uint8_t { Literal, Name, Member, Index, Call, Unary, Binary, SetLiteral };
     Kind kind = Kind::Literal;
     SrcPos pos;
+    int depth = 1; // altura da árvore: limitada no parser (kMaxExprDepth)
     Value literal;
     QString name; // Name / Member (como escrito)
     QString key;  // minúsculas

@@ -85,6 +85,41 @@ private Q_SLOTS:
         QCOMPARE(items[0].durationMs, int64_t(180000));
     }
 
+    // Um .pls editado ou acrescentado no painel era gravado como texto de .m3u, e a lista se
+    // perdia ao abrir de novo.
+    void plsRoundTrip()
+    {
+        QTemporaryDir tmp;
+        const QString d = tmp.path();
+        touch(d + "/a.mp3");
+        std::vector<PlaylistItem> items(2);
+        items[0].path = d + "/a.mp3";
+        items[0].artist = "Banda";
+        items[0].title = "Canção";
+        items[0].durationMs = 180000;
+        items[1].path = "/fora/b.mp3";
+        items[1].title = "Sem artista";
+        QVERIFY(playlist::save(d + "/L.PLS", items));
+        std::vector<PlaylistItem> back;
+        QVERIFY(playlist::load(d + "/L.PLS", back));
+        QCOMPARE(int(back.size()), 2);
+        QCOMPARE(back[0].path, d + "/a.mp3");
+        QCOMPARE(back[0].artist, QString("Banda"));
+        QCOMPARE(back[0].title, QString("Canção"));
+        QCOMPARE(back[0].durationMs, int64_t(180000));
+        QCOMPARE(back[1].path, QString("/fora/b.mp3"));
+        QCOMPARE(back[1].title, QString("Sem artista"));
+        QCOMPARE(back[1].durationMs, int64_t(-1));
+    }
+
+    void namesWithSlash()
+    {
+        QCOMPARE(playlist::fileNameFor(" Rock/Pop: anos 80? "), QString("Rock_Pop: anos 80?")); // só a barra atrapalha no Linux
+        QCOMPARE(playlist::fileNameFor("../x"), QString(".._x"));
+        QCOMPARE(playlist::fileNameFor(".."), QString("_"));
+        QCOMPARE(playlist::fileNameFor("  "), QString("_"));
+    }
+
     // Seção 7.5: relativos quando dentro da pasta da lista; mover tudo junto funciona.
     void saveM3u8RoundTripAndMove()
     {

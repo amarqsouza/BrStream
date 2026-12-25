@@ -4,6 +4,7 @@
 
 #include <QCoreApplication>
 #include <QDeadlineTimer>
+#include <QElapsedTimer>
 #include <QFileInfo>
 #include <QRunnable>
 #include <QThread>
@@ -13,11 +14,17 @@
 
 namespace brs {
 
+namespace {
+constexpr int kBatchMs = 30;     // tempo máximo de um lote na thread da interface
+constexpr int kFlushMs = 100;    // de quanto em quanto tempo olha os resultados
+constexpr int kFlushBusyMs = 10; // idem, com resultados esperando
+} // namespace
+
 Importer::Importer(Library &lib, MediaProvider &media, QObject *parent) : QObject(parent), m_lib(lib), m_media(media)
 {
     m_pool.setMaxThreadCount(std::max(1, std::min(2, QThread::idealThreadCount() / 2)));
     m_pool.setThreadPriority(QThread::LowPriority);
-    m_flush.setInterval(100);
+    m_flush.setInterval(kFlushMs);
     connect(&m_flush, &QTimer::timeout, this, &Importer::flushResults);
 }
 
@@ -129,19 +136,24 @@ void Importer::analyzePending(int limit)
 
 void Importer::flushResults()
 {
-    std::deque<Result> batch;
-    {
+    const auto take = [this](Result &r) {
         std::lock_guard lock(m_mutex);
-        // Lotes pequenos para não segurar a interface.
-        for (int i = 0; i < 50 && !m_results.empty(); ++i) {
-            batch.push_back(std::move(m_results.front()));
-            m_results.pop_front();
-        }
-    }
-    if (!batch.empty()) {
+        if (m_results.empty())
+            return false;
+        r = std::move(m_results.front());
+        m_results.pop_front();
+        return true;
+    };
+    Result r;
+    bool more = take(r);
+    if (more) {
+        // Um lote por vez, limitado pelo tempo, para não segurar a interface: cada
+        // faixa custa 1 a 2 ms entre o banco e a atualização das filas.
+        QElapsedTimer batchTime;
+        batchTime.start();
         QSqlDatabase d = m_lib.database().db();
         d.transaction();
-        for (auto &r : batch) {
+        do {
             int64_t id = -1;
             if (r.toLibrary) {
                 TrackRecord t = trackFromInfo(r.path, r.info);
@@ -158,8 +170,15 @@ void Importer::flushResults()
             if (onDone)
                 onDone(r.path, id, r.info);
             --m_pending;
-        }
+            more = batchTime.elapsed() < kBatchMs && take(r);
+        } while (more);
         d.commit();
+        {
+            std::lock_guard lock(m_mutex);
+            more = !m_results.empty();
+        }
+        // Sobrou: volta logo, mas deixando a interface respirar entre um lote e outro.
+        m_flush.setInterval(more ? kFlushBusyMs : kFlushMs);
         if (onProgress)
             onProgress(m_pending.load());
     }

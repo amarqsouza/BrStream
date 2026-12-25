@@ -49,6 +49,7 @@ MixerPanel::MixerPanel(Station &station, QWidget *parent) : QWidget(parent), m_s
     root->addLayout(xfRow);
     auto *xfOpts = new QHBoxLayout;
     m_xfCurve = new QComboBox(this);
+    m_xfCurve->setSizeAdjustPolicy(QComboBox::AdjustToContents); // a largura acompanha a troca de idioma
     m_xfMonitors = new QCheckBox(this);
     xfOpts->addWidget(m_xfCurve);
     xfOpts->addWidget(m_xfMonitors);

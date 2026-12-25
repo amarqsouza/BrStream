@@ -5,6 +5,7 @@
 
 #include <QByteArray>
 #include <QDataStream>
+#include <QDropEvent>
 #include <QIODevice>
 #include <QList>
 #include <QMimeData>
@@ -23,6 +24,14 @@ inline const QString kTracks = QStringLiteral("application/x-brstream-tracks");
 inline const QString kPlaylist = QStringLiteral("application/x-brstream-playlist");
 // Botão do quadro de vinhetas (página, posição) — troca de lugar no modo de edição.
 inline const QString kSfxButton = QStringLiteral("application/x-brstream-sfx-button");
+
+// Aceita sempre como cópia. Com o Shift, o sistema propõe mover, e quem aceita "mover" pode
+// fazer o gerenciador de arquivos apagar o original (no Windows, é o que acontece).
+inline void acceptCopy(QDropEvent *e)
+{
+    e->setDropAction(Qt::CopyAction);
+    e->accept();
+}
 
 inline QByteArray packQueueItems(int player, const std::vector<uint64_t> &ids)
 {

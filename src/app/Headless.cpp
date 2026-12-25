@@ -73,6 +73,7 @@ int runHeadless(MediaProvider &media, const StationPaths &paths, const HeadlessO
     }
     // Sem interface: a recuperação retoma sozinha.
     station.resolveRecovery(true);
+    station.setAutoConnect(opt.connectCards);
     if (!station.startAudio(opt.audio, &error)) {
         err << "BrStream: " << error << Qt::endl;
         return 2;

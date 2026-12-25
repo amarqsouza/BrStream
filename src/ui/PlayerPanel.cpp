@@ -406,7 +406,7 @@ void PlayerPanel::savePlaylist()
 void PlayerPanel::dragEnterEvent(QDragEnterEvent *e)
 {
     if (e->mimeData()->hasUrls() || e->mimeData()->hasFormat(mime::kTracks) || e->mimeData()->hasFormat(mime::kPlaylist))
-        e->acceptProposedAction();
+        mime::acceptCopy(e);
 }
 
 void PlayerPanel::dropEvent(QDropEvent *e)
@@ -424,7 +424,7 @@ void PlayerPanel::dropEvent(QDropEvent *e)
                 paths << u.toLocalFile();
         m_station.dropOnPlayer(m_player, paths);
     }
-    e->acceptProposedAction();
+    mime::acceptCopy(e);
 }
 
 void PlayerPanel::updateFromSnapshot()

@@ -5,7 +5,9 @@
 #include <QFile>
 #include <QStandardPaths>
 
+#include <algorithm>
 #include <cerrno>
+#include <cmath>
 #include <csignal>
 #include <fcntl.h>
 #include <poll.h>
@@ -16,6 +18,13 @@
 extern char **environ;
 
 namespace brs {
+
+namespace {
+using std::chrono::milliseconds;
+constexpr milliseconds kWritePatience{1500}; // sem conseguir escrever nada: travou
+constexpr milliseconds kFeedGap{500};        // o áudio parou de entrar (standby): recomeça a contagem
+constexpr int kStdoutBlock = 4096;           // o fdkaac escreve a saída em blocos deste tamanho
+} // namespace
 
 bool FdkaacProcessEncoder::available() { return !QStandardPaths::findExecutable(QStringLiteral("fdkaac")).isEmpty(); }
 
@@ -50,8 +59,11 @@ bool FdkaacProcessEncoder::open(int sampleRate, int channels, int bitrateKbps)
     const QByteArray bps = QByteArray::number(bitrateKbps * 1000);
     const QByteArray rate = QByteArray::number(sampleRate);
     const QByteArray ch = QByteArray::number(channels);
+    // Inteiros, e não float: com float, o fdkaac passa o som por um limitador próprio que
+    // só o solta quando a onda cruza o zero. Um ruído baixo com desvio constante (um
+    // microfone parado) não cruza nunca, e a transmissão ficava muda até o servidor cair.
     const char *argv[] = {path.constData(), "-S", "-p", profile.constData(), "-b", bps.constData(), "-f", "2", "-R",
-                          "--raw-channels", ch.constData(), "--raw-rate", rate.constData(), "--raw-format", "F32L",
+                          "--raw-channels", ch.constData(), "--raw-rate", rate.constData(), "--raw-format", "S32L",
                           "-o", "-", "-", nullptr};
     const int rc = posix_spawn(&m_pid, path.constData(), &fa, nullptr, const_cast<char **>(argv), environ);
     posix_spawn_file_actions_destroy(&fa);
@@ -70,7 +82,19 @@ bool FdkaacProcessEncoder::open(int sampleRate, int channels, int bitrateKbps)
     m_out = outPipe[0];
     fcntl(m_in, F_SETFL, fcntl(m_in, F_GETFL) | O_NONBLOCK);
     fcntl(m_out, F_SETFL, fcntl(m_out, F_GETFL) | O_NONBLOCK);
+    m_stuck = false;
+    m_rate = sampleRate;
+    m_bitrate = std::max(8, bitrateKbps);
+    m_quietFrames = 0;
+    m_quietSince = m_lastFed = Clock::now();
     return true;
+}
+
+bool FdkaacProcessEncoder::fail(const QString &why)
+{
+    m_error = why;
+    m_stuck = true;
+    return false;
 }
 
 bool FdkaacProcessEncoder::alive()
@@ -99,14 +123,15 @@ void FdkaacProcessEncoder::readAvailable(std::vector<uint8_t> &out)
 
 // Escreve tudo na entrada do fdkaac lendo a saída ao mesmo tempo (nunca trava
 // esperando um pipe cheio dos dois lados).
-bool FdkaacProcessEncoder::pump(const uint8_t *data, size_t size, std::vector<uint8_t> &out, int timeoutMs)
+bool FdkaacProcessEncoder::pump(const uint8_t *data, size_t size, std::vector<uint8_t> &out)
 {
     size_t done = 0;
-    int waited = 0;
+    Clock::time_point progress = Clock::now();
     while (done < size) {
         const ssize_t w = ::write(m_in, data + done, size - done);
         if (w > 0) {
             done += size_t(w);
+            progress = Clock::now();
             continue;
         }
         if (w < 0 && errno != EAGAIN && errno != EINTR) {
@@ -116,12 +141,10 @@ bool FdkaacProcessEncoder::pump(const uint8_t *data, size_t size, std::vector<ui
         readAvailable(out);
         pollfd fds[2] = {{m_in, POLLOUT, 0}, {m_out, POLLIN, 0}};
         ::poll(fds, 2, 20);
-        waited += 20;
-        if (waited > timeoutMs || !alive()) {
-            if (m_error.isEmpty())
-                m_error = QStringLiteral("o fdkaac travou");
+        if (!alive())
             return false;
-        }
+        if (Clock::now() - progress > kWritePatience)
+            return fail(QStringLiteral("o fdkaac travou"));
     }
     readAvailable(out);
     return true;
@@ -131,7 +154,33 @@ bool FdkaacProcessEncoder::encode(const float *in, int frames, std::vector<uint8
 {
     if (m_in < 0 || !alive())
         return false;
-    return pump(reinterpret_cast<const uint8_t *>(in), size_t(frames) * 2 * sizeof(float), out, 3000);
+    m_pcm.resize(size_t(frames) * 2);
+    for (size_t i = 0; i < m_pcm.size(); ++i) {
+        const float v = std::isfinite(in[i]) ? std::clamp(in[i], -1.0f, 1.0f) : 0.0f;
+        m_pcm[i] = int32_t(std::lrint(double(v) * 2147483647.0));
+    }
+    const Clock::time_point start = Clock::now();
+    if (start - m_lastFed > kFeedGap) {
+        m_quietFrames = 0;
+        m_quietSince = start;
+    }
+    const size_t before = out.size();
+    if (!pump(reinterpret_cast<const uint8_t *>(m_pcm.data()), m_pcm.size() * sizeof(int32_t), out))
+        return false;
+    m_lastFed = Clock::now();
+    if (out.size() > before) {
+        m_quietFrames = 0;
+        m_quietSince = m_lastFed;
+        return true;
+    }
+    // Lê e não devolve nada: também travou. O prazo é o de um bloco da saída (0,7 s em
+    // 48 kbps, 1,4 s em 24) mais 2 s, contado em áudio e em relógio: nem uma rajada de
+    // áudio, nem um computador ocupado, contam sozinhos.
+    m_quietFrames += frames;
+    const milliseconds limit(2000 + kStdoutBlock * 8 / m_bitrate);
+    if (m_quietFrames * 1000 / m_rate > limit.count() && m_lastFed - m_quietSince > limit)
+        return fail(QStringLiteral("o fdkaac não devolve nada"));
+    return true;
 }
 
 void FdkaacProcessEncoder::flush(std::vector<uint8_t> &out)
@@ -157,16 +206,23 @@ void FdkaacProcessEncoder::close()
         m_in = -1;
     }
     if (m_pid > 0) {
-        ::kill(m_pid, SIGTERM);
         int status = 0;
-        for (int i = 0; i < 50 && waitpid(m_pid, &status, WNOHANG) == 0; ++i)
-            usleep(10000);
-        if (waitpid(m_pid, &status, WNOHANG) == 0) {
+        bool gone = false;
+        if (!m_stuck) { // travado não merece cortesia: cada instante é silêncio no ar
+            ::kill(m_pid, SIGTERM);
+            for (int i = 0; i < 50 && !gone; ++i) {
+                gone = waitpid(m_pid, &status, WNOHANG) != 0;
+                if (!gone)
+                    usleep(10000);
+            }
+        }
+        if (!gone) {
             ::kill(m_pid, SIGKILL);
             waitpid(m_pid, &status, 0);
         }
         m_pid = -1;
     }
+    m_stuck = false;
     if (m_out >= 0) {
         ::close(m_out);
         m_out = -1;

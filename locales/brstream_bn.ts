@@ -96,6 +96,12 @@
         <translation>লাইন %1 এ XML ত্রুটি: %2</translation>
     </message>
     <message>
+        <source>BrStream is already open with this data folder:
+%1</source>
+        <translation>এই ডেটা ফোল্ডার দিয়ে BrStream আগেই খোলা আছে:
+%1</translation>
+    </message>
+    <message>
         <source>not a Qt .ts file</source>
         <translation>এটি Qt .ts ফাইল নয়</translation>
     </message>
@@ -2490,6 +2496,29 @@ WriteLn(&apos;%1 থেকে শুভেচ্ছা&apos;);
     </message>
 </context>
 <context>
+    <name>brs::StandardButtons</name>
+    <message>
+        <source>OK</source>
+        <translation>ঠিক আছে</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>বাতিল</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>হ্যাঁ(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>না(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>সংরক্ষণ করুন</translation>
+    </message>
+</context>
+<context>
     <name>brs::Station</name>
     <message>
         <source>Player %1: file failed while playing; skipped</source>
@@ -2662,6 +2691,14 @@ WriteLn(&apos;%1 থেকে শুভেচ্ছা&apos;);
     <message>
         <source>Line input &quot;%1&quot; is back</source>
         <translation>লাইন ইনপুট &quot;%1&quot; ফিরে এসেছে</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; is back</source>
+        <translation>প্রধান কার্ড &quot;%1&quot; ফিরে এসেছে</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; disconnected: there is no sound on it (the streaming goes on)</source>
+        <translation>প্রধান কার্ড &quot;%1&quot; বিচ্ছিন্ন: এতে কোনো শব্দ নেই (স্ট্রিমিং চলছে)</translation>
     </message>
 </context>
 <context>
@@ -2981,6 +3018,10 @@ WriteLn(&apos;%1 থেকে শুভেচ্ছা&apos;);
     <message>
         <source>unknown name &apos;%1&apos;</source>
         <translation>অজানা নাম &apos;%1&apos;</translation>
+    </message>
+    <message>
+        <source>too many nested levels</source>
+        <translation>অত্যধিক নেস্টেড স্তর</translation>
     </message>
     <message>
         <source>too many nested calls (endless recursion?)</source>

@@ -65,6 +65,11 @@ senão, em inglês. Escolha em **Ferramentas → Configurações…**:
   processamento);
 - a pasta da biblioteca e as regras do Auto DJ.
 
+**Só uma janela.** Abrir o BrStream de novo, ou abrir uma música com ele pelo
+gerenciador de arquivos, não abre outro programa: a janela que já existe vem
+para a frente, e os arquivos entram na fila do Player 1. No Wayland, o sistema
+pode só destacar o BrStream na barra de tarefas.
+
 ---
 
 ## 2. A tela
@@ -459,7 +464,9 @@ pastas de usuário.
 
 **Não sai som.**
 Confira a placa principal nas Configurações e a saída de cada player (a lista
-no topo do player). Com o PipeWire, programas como o `qpwgraph` mostram as
+no topo do player). Se a placa principal foi desconectada, o painel Log avisa,
+e o som volta sozinho quando ela for ligada de novo; ele não passa para outra
+placa sem você pedir. Com o PipeWire, programas como o `qpwgraph` mostram as
 ligações; o BrStream aparece como cliente JACK "brstream".
 
 **Engasgos (xruns) com o computador ocupado.**
@@ -471,6 +478,10 @@ aparecerem na barra de status, aumente o tamanho do buffer do PipeWire
 O painel Encoders mostra o motivo (senha recusada, mountpoint em uso, servidor
 fora do ar). Confira o tipo de servidor (Icecast 2 ou SHOUTcast v1): o
 SHOUTcast v1 usa a porta informada + 1 para a fonte.
+
+**Tenho duas placas iguais.**
+A segunda aparece com um número no nome, como "Fone USB (2)". Se, depois de
+reiniciar o computador, elas trocarem de lugar, escolha de novo.
 
 **HE-AAC aparece desabilitado.**
 Instale o pacote `fdkaac` (`sudo apt install fdkaac`) e reabra o diálogo do

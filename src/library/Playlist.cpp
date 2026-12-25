@@ -183,6 +183,15 @@ QString pathForList(const QString &absPath, const QString &listDir)
     return p;
 }
 
+QString fileNameFor(const QString &name)
+{
+    QString out = name.trimmed();
+    for (QChar &c : out)
+        if (c == QLatin1Char('/') || c.unicode() < 0x20 || c.unicode() == 0x7f)
+            c = QLatin1Char('_');
+    return out.isEmpty() || out == QLatin1String(".") || out == QLatin1String("..") ? QStringLiteral("_") : out;
+}
+
 bool saveM3u8(const QString &path, const std::vector<PlaylistItem> &items, QString *error)
 {
     QSaveFile f(path);
@@ -212,6 +221,40 @@ bool saveM3u8(const QString &path, const std::vector<PlaylistItem> &items, QStri
         return false;
     }
     return true;
+}
+
+static bool savePls(const QString &path, const std::vector<PlaylistItem> &items, QString *error)
+{
+    QSaveFile f(path);
+    if (!f.open(QIODevice::WriteOnly | QIODevice::Text)) {
+        if (error)
+            *error = f.errorString();
+        return false;
+    }
+    const QString dir = QFileInfo(path).absolutePath();
+    QTextStream out(&f);
+    out.setEncoding(QStringConverter::Utf8);
+    out << "[playlist]\n";
+    int n = 0;
+    for (const auto &it : items) {
+        ++n;
+        out << "File" << n << '=' << pathForList(it.path, dir) << '\n';
+        out << "Title" << n << '=' << (it.artist.isEmpty() ? it.title : it.artist + QStringLiteral(" - ") + it.title) << '\n';
+        out << "Length" << n << '=' << (it.durationMs >= 0 ? (it.durationMs + 500) / 1000 : -1) << '\n';
+    }
+    out << "NumberOfEntries=" << n << "\nVersion=2\n";
+    out.flush();
+    if (f.commit())
+        return true;
+    if (error)
+        *error = f.errorString();
+    return false;
+}
+
+bool save(const QString &path, const std::vector<PlaylistItem> &items, QString *error)
+{
+    return QFileInfo(path).suffix().compare(QLatin1String("pls"), Qt::CaseInsensitive) == 0 ? savePls(path, items, error)
+                                                                                           : saveM3u8(path, items, error);
 }
 
 QStringList scanFolder(const QString &dir)

@@ -96,6 +96,12 @@
         <translation>Erro de XML na linha %1: %2</translation>
     </message>
     <message>
+        <source>BrStream is already open with this data folder:
+%1</source>
+        <translation>O BrStream já está aberto com esta pasta de dados:
+%1</translation>
+    </message>
+    <message>
         <source>not a Qt .ts file</source>
         <translation>não é um arquivo .ts do Qt</translation>
     </message>
@@ -2469,6 +2475,29 @@ WriteLn('Olá de %1');
     </message>
 </context>
 <context>
+    <name>brs::StandardButtons</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Sim</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Não</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvar</translation>
+    </message>
+</context>
+<context>
     <name>brs::Station</name>
     <message>
         <source>Player %1: file failed while playing; skipped</source>
@@ -2629,6 +2658,14 @@ WriteLn('Olá de %1');
     <message>
         <source>Line input "%1" is back</source>
         <translation>A entrada da linha "%1" voltou</translation>
+    </message>
+    <message>
+        <source>Main card "%1" is back</source>
+        <translation>A placa principal "%1" voltou</translation>
+    </message>
+    <message>
+        <source>Main card "%1" disconnected: there is no sound on it (the streaming goes on)</source>
+        <translation>Placa principal "%1" desconectada: não sai som nela (o streaming continua)</translation>
     </message>
 </context>
 <context>
@@ -2945,6 +2982,10 @@ WriteLn('Olá de %1');
     <message>
         <source>unknown name '%1'</source>
         <translation>nome desconhecido '%1'</translation>
+    </message>
+    <message>
+        <source>too many nested levels</source>
+        <translation>níveis aninhados demais</translation>
     </message>
     <message>
         <source>too many nested calls (endless recursion?)</source>

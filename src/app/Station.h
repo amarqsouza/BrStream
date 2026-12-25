@@ -5,6 +5,7 @@
 // não depende das bibliotecas de mídia (elas vêm pelo MediaProvider).
 #pragma once
 
+#include <QElapsedTimer>
 #include <QHash>
 #include <QObject>
 #include <QSettings>
@@ -165,6 +166,10 @@ public:
     // ---- Placas (5.3) ----
     QList<AudioDevice> devices() const;
     QString mainDevice() const { return m_mainDevice; }
+    // A placa principal escolhida não está ligada: a saída principal fica muda.
+    bool mainDeviceMissing() const { return m_mainMissing; }
+    // Repete os avisos de placas ausentes: os do começo saem antes de a janela existir.
+    void announceMissingDevices();
     void setMainDevice(const QString &id);
     // Placa de monitoramento padrão ("main" = placa principal).
     QString monitorDevice() const { return m_monitorDevice; }
@@ -253,6 +258,8 @@ public:
     void beep();
 
     int tracksPlayed() const { return m_tracksPlayed; }
+    // --no-connect: vale só para esta execução. Chame antes do startAudio().
+    void setAutoConnect(bool on) { m_autoConnect = on; }
     int watchdogRestarts() const { return m_watchdogRestarts; }
 
 Q_SIGNALS:
@@ -342,6 +349,10 @@ private:
     std::array<std::vector<QueueEntry>, kNumPlayers> m_runHistory;
     QHash<QString, int> m_monitorSlots;
     QString m_mainDevice;
+    bool m_mainMissing = false;
+    void checkMainDevice(bool announce);
+    QString mainMissingText() const;
+    QString inputMissingText(AudioInput which) const;
     QString m_monitorDevice = QStringLiteral("main");
     float m_crossfader = 0.0f;
     CrossfaderCurve m_xfCurve = CrossfaderCurve::Linear;
@@ -361,7 +372,10 @@ private:
     int m_tracksPlayed = 0;
     int m_watchdogRestarts = 0;
     uint64_t m_lastCycles = 0;
-    qint64 m_lastCycleChangeMs = 0;
+    qint64 m_lastCycleChangeMs = 0; // no m_watchClock, que não pula quando a hora é acertada
+    qint64 m_lastWatchMs = 0;
+    QElapsedTimer m_watchClock;
+    bool m_autoConnect = true;
     std::vector<Recovery> m_recovery;
     std::unique_ptr<TrackStream> m_previewStream;
     uint64_t m_previewToken = 0;

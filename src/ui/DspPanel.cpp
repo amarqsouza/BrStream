@@ -20,6 +20,7 @@
 #include <QVBoxLayout>
 
 #include "app/Station.h"
+#include "library/Playlist.h"
 
 namespace brs {
 
@@ -51,6 +52,7 @@ DspPanel::DspPanel(Station &station, QWidget *parent) : QWidget(parent), m_stati
     auto *bar = new QHBoxLayout;
     m_labels[0] = new QLabel(this);
     m_preset = new QComboBox(this);
+    m_preset->setSizeAdjustPolicy(QComboBox::AdjustToContents); // a largura acompanha a troca de idioma
     m_save = new QPushButton(this);
     m_delete = new QPushButton(this);
     bar->addWidget(m_labels[0]);
@@ -72,6 +74,7 @@ DspPanel::DspPanel(Station &station, QWidget *parent) : QWidget(parent), m_stati
     for (int i = 0; i < DspParams::kEqBands; ++i) {
         m_eqOn[size_t(i)] = new QCheckBox(QString::number(i + 1), m_eqBox);
         m_eqType[size_t(i)] = new QComboBox(m_eqBox);
+        m_eqType[size_t(i)]->setSizeAdjustPolicy(QComboBox::AdjustToContents); // a largura acompanha a troca de idioma
         m_eqFreq[size_t(i)] = spin(m_eqBox, 20, 20000, 10, 0, QStringLiteral(" Hz"));
         m_eqGain[size_t(i)] = spin(m_eqBox, -15, 15, 0.5, 1, QStringLiteral(" dB"));
         m_eqQ[size_t(i)] = spin(m_eqBox, 0.3, 10, 0.1, 2, QString());
@@ -187,9 +190,10 @@ DspPanel::DspPanel(Station &station, QWidget *parent) : QWidget(parent), m_stati
     });
     connect(m_save, &QPushButton::clicked, this, [this] {
         bool ok = false;
-        const QString name = QInputDialog::getText(this, tr("Save preset"), tr("Preset name:"), QLineEdit::Normal, QString(), &ok);
+        QString name = QInputDialog::getText(this, tr("Save preset"), tr("Preset name:"), QLineEdit::Normal, QString(), &ok);
         if (!ok || name.isEmpty())
             return;
+        name = playlist::fileNameFor(name); // o nome que vale é o do arquivo
         QString err;
         if (!m_station.saveDspPreset(name, &err))
             QMessageBox::warning(this, tr("Save preset"), err);
@@ -253,6 +257,8 @@ void DspPanel::rebuildPresets()
     for (const QString &n : m_station.dspPresetNames())
         m_preset->addItem(Station::dspPresetLabel(n), n);
     m_preset->setCurrentIndex(std::max(0, m_preset->findData(cur)));
+    // O Qt guarda a largura mínima do idioma anterior. O limite é para nomes longos do usuário.
+    m_preset->setMinimumWidth(std::min(260, m_preset->sizeHint().width()));
 }
 
 void DspPanel::loadFromStation()

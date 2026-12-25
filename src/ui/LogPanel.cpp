@@ -27,6 +27,7 @@ LogPanel::LogPanel(QWidget *parent) : QWidget(parent)
 {
     auto *root = new QVBoxLayout(this);
     m_level = new QComboBox(this);
+    m_level->setSizeAdjustPolicy(QComboBox::AdjustToContents); // a largura acompanha a troca de idioma
     m_list = new QListWidget(this);
     root->addWidget(m_level);
     root->addWidget(m_list, 1);
@@ -46,6 +47,7 @@ void LogPanel::changeEvent(QEvent *e)
         m_level->addItem(tr("Warnings and errors"), 2);
         m_level->addItem(tr("Errors only"), 3);
         m_level->setCurrentIndex(cur);
+        m_level->setMinimumWidth(m_level->sizeHint().width()); // o Qt guarda a largura mínima do idioma anterior
     }
     QWidget::changeEvent(e);
 }

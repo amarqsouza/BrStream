@@ -191,7 +191,7 @@ bool PlaylistsPanel::eventFilter(QObject *o, QEvent *e)
         const QString target = pathOf(m_tree->itemAt(de->position().toPoint()));
         const bool ok = de->mimeData()->hasUrls() && !de->mimeData()->hasFormat(mime::kPlaylist) && !target.isEmpty();
         if (ok)
-            de->acceptProposedAction();
+            mime::acceptCopy(de);
         else
             de->ignore();
         return true;
@@ -205,7 +205,7 @@ bool PlaylistsPanel::eventFilter(QObject *o, QEvent *e)
                 files << u.toLocalFile();
         if (!target.isEmpty() && !files.isEmpty())
             appendToPlaylist(target, files);
-        de->acceptProposedAction();
+        mime::acceptCopy(de);
         return true;
     }
     return QWidget::eventFilter(o, e);
@@ -257,7 +257,7 @@ void PlaylistsPanel::contextMenu(const QPoint &pos)
         const QFileInfo fi(p);
         const QString n = QInputDialog::getText(this, tr("Rename playlist"), tr("Name:"), QLineEdit::Normal,
                                                 fi.completeBaseName(), &ok);
-        if (ok && !n.isEmpty() && !QFile::rename(p, fi.absolutePath() + QLatin1Char('/') + n + QLatin1Char('.') + fi.suffix()))
+        if (ok && !n.isEmpty() && !QFile::rename(p, fi.absolutePath() + QLatin1Char('/') + playlist::fileNameFor(n) + QLatin1Char('.') + fi.suffix()))
             QMessageBox::warning(this, tr("Rename playlist"), tr("Could not rename the file."));
         refresh();
     });

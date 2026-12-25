@@ -35,8 +35,13 @@ public:
     // Placas de saída disponíveis (seção 5.3). A lista muda quando uma placa
     // é conectada ou desconectada: onDevicesChanged avisa (de qualquer thread).
     virtual QList<AudioDevice> playbackDevices() const { return {}; }
-    // Liga a saída principal à placa escolhida (vazio = a primeira).
+    // Liga a saída principal à placa escolhida (vazio = a primeira). Se ela não estiver
+    // ligada ao computador, a saída fica muda: nunca passa sozinha para outra placa. Pode
+    // ser chamado antes do start().
     virtual bool setMainDevice(const QString &deviceId) { return deviceId.isEmpty(); }
+    // A lista de placas mudou: religa a saída principal e as de monitoramento cujas placas
+    // voltaram. Não mexe em ligações com outras placas (feitas à mão no qpwgraph).
+    virtual void restoreDevices() {}
     // Liga mon<slot>_out à placa (vazio = desliga).
     virtual bool assignMonitor(int slot, const QString &deviceId) { return false; }
     // Entradas físicas (microfones, entradas de linha), agrupadas por dispositivo.
@@ -107,7 +112,16 @@ public:
             onDevicesChanged();
     }
     QList<AudioDevice> playbackDevices() const override { return m_devices; }
+    void restoreDevices() override { setMainDevice(m_mainWanted); }
+    // A placa em que a saída principal está de fato (vazia = nenhuma).
+    QString mainDevice() const { return m_mainDevice; }
     bool setMainDevice(const QString &id) override
+    {
+        m_mainWanted = id;
+        m_mainDevice = id.isEmpty() ? (m_devices.isEmpty() ? QString() : m_devices.first().id) : (hasDevice(id) ? id : QString());
+        return id.isEmpty() || hasDevice(id);
+    }
+    bool hasDevice(const QString &id) const
     {
         if (id.isEmpty())
             return true;
@@ -116,7 +130,7 @@ public:
                 return true;
         return false;
     }
-    bool assignMonitor(int, const QString &id) override { return id.isEmpty() || setMainDevice(id); }
+    bool assignMonitor(int, const QString &id) override { return hasDevice(id); }
     // Entradas simuladas (microfone, linha).
     void setFakeCaptureDevices(const QList<AudioDevice> &devices)
     {
@@ -159,6 +173,7 @@ private:
     uint64_t m_frameLimit = 0;
     Capture m_capture;
     QList<AudioDevice> m_devices;
+    QString m_mainWanted, m_mainDevice;
     QList<AudioDevice> m_captureDevices;
     std::array<QString, kNumInputs> m_inputDevice;
     bool m_captureMonitors = false;

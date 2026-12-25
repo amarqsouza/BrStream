@@ -20,6 +20,7 @@
 #include "decode/TrackStream.h"
 #include "library/WaveformCache.h"
 #include "encode/Encoder.h"
+#include "library/Playlist.h"
 #include "stream/FileSink.h"
 #include "stream/StreamSink.h"
 
@@ -413,7 +414,8 @@ bool Station::startAudio(const QString &backend, QString *error)
             *error = tr("unknown audio backend: %1").arg(backend);
         return false;
     }
-    m_backend->setAutoConnect(m_settings->value(QStringLiteral("audio/auto_connect"), true).toBool());
+    m_backend->setAutoConnect(m_autoConnect && m_settings->value(QStringLiteral("audio/auto_connect"), true).toBool());
+    m_backend->setMainDevice(m_mainDevice); // antes de abrir: nada passa pela placa errada
     m_backend->onDevicesChanged = [this] {
         QMetaObject::invokeMethod(this, &Station::refreshDevices, Qt::QueuedConnection);
     };
@@ -441,8 +443,8 @@ bool Station::startAudio(const QString &backend, QString *error)
         setDuckDepth(Source::Sfx, sfxDuck.isValid() ? std::optional<double>(sfxDuck.toDouble()) : std::nullopt);
         setCrossfaderOnMonitors(m_settings->value(QStringLiteral("mixer/crossfader_on_monitors"), false).toBool());
     }
-    if (!m_mainDevice.isEmpty())
-        m_backend->setMainDevice(m_mainDevice);
+    m_mainMissing = false;
+    checkMainDevice(true);
     m_inputMissing.fill(false);
     for (int i = 0; i < kNumInputs; ++i)
         applyInput(AudioInput(i), true);
@@ -451,7 +453,8 @@ bool Station::startAudio(const QString &backend, QString *error)
     for (int s = 0; s < kNumSources; ++s)
         applyOutput(Source(s), m_outputs[size_t(s)]);
     m_lastCycles = m_engine.cycles();
-    m_lastCycleChangeMs = QDateTime::currentMSecsSinceEpoch();
+    m_watchClock.start();
+    m_lastWatchMs = m_lastCycleChangeMs = 0;
     m_timer.start();
     Q_EMIT message(QStringLiteral("info"), tr("Audio: %1, %2 Hz, %3 frames")
                                                .arg(backend)
@@ -656,9 +659,13 @@ void Station::watchdog()
 {
     if (!m_backend)
         return;
-    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    const qint64 now = m_watchClock.elapsed();
+    // Se quem parou fomos nós (janela sendo montada, computador que voltou da suspensão), a
+    // contagem recomeça: o motor pode não ter tido a vez dele ainda.
+    const bool late = now - m_lastWatchMs > 500;
+    m_lastWatchMs = now;
     const uint64_t cycles = m_engine.cycles();
-    if (cycles != m_lastCycles) {
+    if (cycles != m_lastCycles || late) {
         m_lastCycles = cycles;
         m_lastCycleChangeMs = now;
         return;
@@ -741,8 +748,7 @@ void Station::applyInput(AudioInput which, bool announce)
     bool &was = m_inputMissing[size_t(which)];
     const bool mic = which == AudioInput::Mic;
     if (announce && missing && !was)
-        Q_EMIT message(QStringLiteral("warning"), mic ? tr("Mic input \"%1\" disconnected: the mic is silent").arg(choice)
-                                                      : tr("Line input \"%1\" disconnected: the line is silent").arg(choice));
+        Q_EMIT message(QStringLiteral("warning"), inputMissingText(which));
     else if (announce && !missing && was)
         Q_EMIT message(QStringLiteral("info"), mic ? tr("Mic input \"%1\" is back").arg(choice) : tr("Line input \"%1\" is back").arg(choice));
     was = missing;
@@ -848,7 +854,8 @@ Station::OutputResult Station::setPlayerOutput(int p, const QString &output, boo
 
 void Station::refreshDevices()
 {
-    // Placas que sumiram ou voltaram: as saídas "Monitor" ficam mudas ou voltam.
+    // Placas que sumiram ou voltaram: a principal e as "Monitor" ficam mudas ou voltam.
+    checkMainDevice(true);
     const QList<AudioDevice> devs = devices();
     auto present = [&](const QString &id) {
         for (const auto &d : devs)
@@ -875,6 +882,8 @@ void Station::refreshDevices()
             Q_EMIT message(QStringLiteral("info"), tr("Monitor card \"%1\" is back").arg(out.mid(8)));
     }
     setMonitorDevice(m_monitorDevice);
+    if (m_backend)
+        m_backend->restoreDevices();
     for (int i = 0; i < kNumInputs; ++i)
         applyInput(AudioInput(i), true);
     Q_EMIT devicesChanged();
@@ -887,6 +896,42 @@ void Station::setMainDevice(const QString &id)
     m_settings->setValue(QStringLiteral("audio/main_device"), id);
     if (m_backend)
         m_backend->setMainDevice(id);
+    checkMainDevice(false);
+}
+
+// Sem a placa escolhida, a saída principal fica muda e avisa (nunca passa sozinha para
+// outra placa); quando ela volta, é religada pelo restoreDevices().
+void Station::checkMainDevice(bool announce)
+{
+    bool missing = m_backend && !m_mainDevice.isEmpty();
+    for (const auto &d : devices())
+        missing &= d.id != m_mainDevice;
+    if (announce && missing && !m_mainMissing)
+        Q_EMIT message(QStringLiteral("warning"), mainMissingText());
+    else if (announce && !missing && m_mainMissing)
+        Q_EMIT message(QStringLiteral("info"), tr("Main card \"%1\" is back").arg(m_mainDevice));
+    m_mainMissing = missing;
+}
+
+QString Station::mainMissingText() const
+{
+    return tr("Main card \"%1\" disconnected: there is no sound on it (the streaming goes on)").arg(m_mainDevice);
+}
+
+QString Station::inputMissingText(AudioInput which) const
+{
+    const QString &choice = m_inputChoice[size_t(which)];
+    return which == AudioInput::Mic ? tr("Mic input \"%1\" disconnected: the mic is silent").arg(choice)
+                                    : tr("Line input \"%1\" disconnected: the line is silent").arg(choice);
+}
+
+void Station::announceMissingDevices()
+{
+    if (m_mainMissing)
+        Q_EMIT message(QStringLiteral("warning"), mainMissingText());
+    for (int i = 0; i < kNumInputs; ++i)
+        if (m_inputMissing[size_t(i)])
+            Q_EMIT message(QStringLiteral("warning"), inputMissingText(AudioInput(i)));
 }
 
 void Station::setMonitorDevice(const QString &id)
@@ -1082,7 +1127,7 @@ bool Station::loadDspPreset(const QString &name)
 bool Station::saveDspPreset(const QString &name, QString *error)
 {
     QDir().mkpath(dspPresetsDir());
-    QFile f(dspPresetsDir() + QLatin1Char('/') + name + QStringLiteral(".json"));
+    QFile f(dspPresetsDir() + QLatin1Char('/') + playlist::fileNameFor(name) + QStringLiteral(".json"));
     if (!f.open(QIODevice::WriteOnly)) {
         if (error)
             *error = f.errorString();

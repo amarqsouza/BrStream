@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "ui/OutputSelector.h"
 
+#include <QAbstractItemView>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QEvent>
@@ -46,7 +47,12 @@ OutputSelector::OutputSelector(Station &station, Source source, bool showBand, Q
         lay->addWidget(m_band, 1);
     }
     m_combo = new QComboBox(this);
-    m_combo->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+    if (showBand) {
+        m_combo->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+    } else {
+        m_combo->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+        m_combo->setMinimumContentsLength(14);
+    }
     lay->addWidget(m_combo);
     connect(m_combo, &QComboBox::activated, this, &OutputSelector::onActivated);
     connect(&station, &Station::devicesChanged, this, &OutputSelector::rebuild);
@@ -72,6 +78,15 @@ void OutputSelector::rebuild()
         outs << QStringLiteral("main") << QStringLiteral("main_stream") << QStringLiteral("stream");
     else
         outs << QStringLiteral("main");
+    // Ao lado da faixa, a largura é a das saídas fixas: os nomes das placas são longos e
+    // tomariam o lugar dela. A lista aberta e a dica mostram o nome inteiro.
+    if (m_band) {
+        for (const QString &o : std::as_const(outs))
+            m_combo->addItem(Station::outputLabel(o), o);
+        m_combo->setMaximumWidth(QWIDGETSIZE_MAX);
+        m_combo->setMaximumWidth(m_combo->sizeHint().width());
+        m_combo->clear();
+    }
     // As placas extras só existem como monitoramento (nunca levam ao streaming).
     for (const auto &d : m_station.devices())
         if (d.id != m_station.mainDevice())
@@ -82,6 +97,8 @@ void OutputSelector::rebuild()
     for (const QString &o : std::as_const(outs))
         m_combo->addItem(Station::outputLabel(o), o);
     m_combo->setCurrentIndex(std::max(0, m_combo->findData(cur)));
+    m_combo->setToolTip(m_combo->currentText());
+    m_combo->view()->setMinimumWidth(m_combo->view()->sizeHintForColumn(0) + 24);
     m_rebuilding = false;
     updateBand();
 }

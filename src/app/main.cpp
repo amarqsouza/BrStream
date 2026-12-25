@@ -4,17 +4,20 @@
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QCoreApplication>
+#include <QFileInfo>
 #include <QMessageBox>
 #include <QSettings>
 #include <QTextStream>
 
 #include <csignal>
+#include <functional>
 #include <memory>
 
 #include "app/Headless.h"
 #include "app/Languages.h"
 #include "app/Logger.h"
 #include "app/MainWindow.h"
+#include "app/SingleInstance.h"
 #include "app/Station.h"
 #ifdef BRS_WITH_MEDIA
 #include "media/DefaultMedia.h"
@@ -133,10 +136,33 @@ int main(int argc, char **argv)
         paths.settingsFile = d + QStringLiteral("/brstream.conf");
     }
 
-    if (parser.isSet(noConnectOpt)) {
-        QSettings s(paths.settingsFile, QSettings::IniFormat);
-        s.setValue(QStringLiteral("audio/auto_connect"), false);
+    // Caminhos completos: a outra instância tem outra pasta atual.
+    QStringList files;
+    for (const QString &f : parser.values(sourceOpt) + parser.positionalArguments())
+        files << (f.contains(QStringLiteral("://")) ? f : QFileInfo(f).absoluteFilePath());
+    // Dois programas não podem brigar pelo mesmo banco e pelas mesmas placas.
+    SingleInstance instance(paths.dataDir);
+    if (!instance.acquire()) {
+        if (!headless && instance.forward(files))
+            return 0;
+        const QString text = QObject::tr("BrStream is already open with this data folder:\n%1").arg(paths.dataDir);
+        if (headless)
+            QTextStream(stderr) << text << Qt::endl;
+        else
+            QMessageBox::warning(nullptr, QStringLiteral("BrStream"), text);
+        return 6;
     }
+    // Quem abrir o programa de novo é atendido desde já; os arquivos esperam a janela.
+    std::function<void(const QStringList &)> onOpen;
+    QStringList early;
+    bool wanted = false;
+    if (!headless)
+        instance.listen([&](const QStringList &more) {
+            if (onOpen)
+                onOpen(more);
+            else
+                early << more, wanted = true;
+        });
 
     if (headless) {
         HeadlessOptions o;
@@ -145,6 +171,7 @@ int main(int argc, char **argv)
         o.encoders = parser.values(encoderOpt);
         o.bitrateKbps = parser.value(bitrateOpt).toInt();
         o.audio = defaultAudio;
+        o.connectCards = !parser.isSet(noConnectOpt);
         o.durationSec = parser.value(durationOpt).toInt();
         o.reportPath = parser.value(reportOpt);
         o.standbySec = parser.value(standbyOpt).toInt();
@@ -159,6 +186,7 @@ int main(int argc, char **argv)
         QMessageBox::critical(nullptr, QStringLiteral("BrStream"), error);
         return 1;
     }
+    station.setAutoConnect(!parser.isSet(noConnectOpt));
     if (!station.startAudio(defaultAudio, &error)) {
         QMessageBox::critical(nullptr, QObject::tr("BrStream"),
                               QObject::tr("Could not start audio:\n%1\n\nStarting without a sound card.").arg(error));
@@ -170,9 +198,19 @@ int main(int argc, char **argv)
                                          "card (null audio). Install the dependencies and rebuild for the full program."));
 #endif
     MainWindow w(station, &logger);
-    const QStringList sources = parser.values(sourceOpt) + parser.positionalArguments();
-    if (!sources.isEmpty())
-        station.dropOnQueue(0, sources, -1);
+    if (!files.isEmpty())
+        station.dropOnQueue(0, files, -1);
+    // Abrir o programa de novo traz esta janela e põe os arquivos na fila do Player 1.
+    onOpen = [&](const QStringList &more) {
+        w.setWindowState((w.windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
+        w.show();
+        w.raise();
+        w.activateWindow();
+        if (!more.isEmpty())
+            station.dropOnQueue(0, more, -1);
+    };
     w.showInitial();
+    if (wanted)
+        onOpen(early);
     return app->exec();
 }

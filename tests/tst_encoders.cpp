@@ -185,6 +185,28 @@ private Q_SLOTS:
         QVERIFY(r.station->encoderStats(aac.id).connects == 1);
     }
 
+    // O fdkaac congela (não lê nem escreve): é trocado sem o servidor derrubar a conexão.
+    void fdkaacFreezeKeepsTheConnection()
+    {
+        if (QStandardPaths::findExecutable(QStringLiteral("fdkaac")).isEmpty())
+            QSKIP("fdkaac não instalado");
+        Rig r;
+        const EncoderConfig he = r.encoder(QStringLiteral("HE"), QStringLiteral("heaac"), 48, QStringLiteral("/congela"));
+        QCOMPARE(r.station->startAllEncoders(), 1);
+        r.playTone();
+        r.pump(3000);
+        const auto before = r.station->encoderStats(he.id);
+        QVERIFY(before.bytesSent > 0);
+        QProcess pk;
+        pk.start(QStringLiteral("pkill"), {QStringLiteral("-STOP"), QStringLiteral("-P"), QString::number(getpid()), QStringLiteral("fdkaac")});
+        pk.waitForFinished();
+        r.pump(4000);
+        const auto after = r.station->encoderStats(he.id);
+        QCOMPARE(after.encoderRestarts, 1);
+        QCOMPARE(after.connects, 1);
+        QVERIFY(after.bytesSent > before.bytesSent); // voltou a transmitir em menos de 4 s
+    }
+
     // O fdkaac morre: só aquele encoder é reiniciado, os outros nem percebem.
     void fdkaacCrashRestartsOnlyItself()
     {

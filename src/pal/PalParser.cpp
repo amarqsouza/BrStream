@@ -3,6 +3,8 @@
 // BrStream — PAL: lexer e parser (Pascal, sem diferenciar maiúsculas).
 #include <QCoreApplication>
 
+#include <algorithm>
+
 #include "pal/PalAst.h"
 
 namespace brs::pal {
@@ -480,6 +482,7 @@ private:
 
     std::unique_ptr<Stmt> statement()
     {
+        const Nesting nesting(*this);
         auto s = std::make_unique<Stmt>();
         s->pos = cur().pos;
         if (isSym(";") || isKw("end") || isKw("until") || isKw("else")) {
@@ -610,13 +613,16 @@ private:
         e->kind = Expr::Kind::Binary;
         e->op = op;
         e->pos = p;
+        e->depth = 1 + std::max(a->depth, b->depth);
         e->a = std::move(a);
         e->b = std::move(b);
+        checkDepth(*e);
         return e;
     }
 
     std::unique_ptr<Expr> expr()
     {
+        const Nesting nesting(*this);
         auto a = simple();
         for (;;) {
             Op op = Op::None;
@@ -689,6 +695,7 @@ private:
 
     std::unique_ptr<Expr> unary()
     {
+        const Nesting nesting(*this);
         Op op = Op::None;
         if (isKw("not"))
             op = Op::Not;
@@ -703,6 +710,7 @@ private:
         e->op = op;
         e->pos = next().pos;
         e->a = unary();
+        e->depth = 1 + e->a->depth;
         return e;
     }
 
@@ -770,17 +778,21 @@ private:
                 n->pos = m.pos;
                 n->name = m.text;
                 n->key = m.key;
+                n->depth = 1 + e->depth;
                 n->a = std::move(e);
+                checkDepth(*n);
                 e = std::move(n);
             } else if (isSym("[")) {
                 auto n = std::make_unique<Expr>();
                 n->kind = Expr::Kind::Index;
                 n->pos = next().pos;
+                n->depth = 1 + e->depth;
                 n->a = std::move(e);
-                n->args.push_back(expr());
+                checkDepth(*n);
+                addArg(*n);
                 while (isSym(",")) {
                     next();
-                    n->args.push_back(expr());
+                    addArg(*n);
                 }
                 expectSym("]");
                 e = std::move(n);
@@ -788,9 +800,11 @@ private:
                 auto n = std::make_unique<Expr>();
                 n->kind = Expr::Kind::Call;
                 n->pos = next().pos;
+                n->depth = 1 + e->depth;
                 n->a = std::move(e);
+                checkDepth(*n);
                 while (!isSym(")")) {
-                    n->args.push_back(expr());
+                    addArg(*n);
                     if (!isSym(","))
                         break;
                     next();
@@ -803,8 +817,40 @@ private:
         }
     }
 
+    // Parênteses, operadores e blocos aninhados viram recursão: sem limite, um script
+    // malformado estouraria a pilha da thread principal e derrubaria o programa.
+    static constexpr int kMaxNesting = 1000;
+    struct Nesting {
+        Parser &p;
+        explicit Nesting(Parser &parser) : p(parser)
+        {
+            if (p.m_nesting >= kMaxNesting)
+                fail(p.cur().pos, QCoreApplication::translate("brs::pal", "too many nested levels"));
+            ++p.m_nesting;
+        }
+        ~Nesting() { --p.m_nesting; }
+        Nesting(const Nesting &) = delete;
+        Nesting &operator=(const Nesting &) = delete;
+    };
+
+    // Uma soma de milhares de parcelas não aninha no texto, mas vira uma árvore funda,
+    // e percorrer ou liberar essa árvore também é recursivo.
+    static constexpr int kMaxExprDepth = 5000;
+    void addArg(Expr &e)
+    {
+        e.args.push_back(expr());
+        e.depth = std::max(e.depth, 1 + e.args.back()->depth);
+        checkDepth(e);
+    }
+    static void checkDepth(const Expr &e)
+    {
+        if (e.depth > kMaxExprDepth)
+            fail(e.pos, QCoreApplication::translate("brs::pal", "too many nested levels"));
+    }
+
     std::vector<Token> m_t;
     size_t m_p = 0;
+    int m_nesting = 0;
 };
 
 } // namespace

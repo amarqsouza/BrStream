@@ -10,6 +10,7 @@ namespace brs {
 
 namespace {
 constexpr int kTimeout = 5000;
+constexpr int kShoutcastPatience = 2000; // ms; um servidor distante responde bem antes
 
 std::unique_ptr<QTcpSocket> makeSocket(bool tls)
 {
@@ -117,9 +118,25 @@ bool IcyHttpSink::connectShoutcast()
         disconnect();
         return false;
     }
+    QByteArray h;
+    h += "icy-name:" + m_cfg.name.toUtf8() + "\r\n";
+    h += "icy-genre:" + m_cfg.genre.toUtf8() + "\r\n";
+    h += "icy-url:" + m_cfg.url.toUtf8() + "\r\n";
+    h += "icy-pub:" + QByteArray(m_cfg.isPublic ? "1" : "0") + "\r\n";
+    h += "icy-br:" + QByteArray::number(m_cfg.bitrateKbps) + "\r\n";
+    h += "content-type:" + m_mime.toUtf8() + "\r\n\r\n";
+
     m_sock->write(m_cfg.password.toUtf8() + "\r\n");
     m_sock->waitForBytesWritten(kTimeout);
-    const QByteArray ok = readLine(kTimeout);
+    // O SHOUTcast responde à senha antes dos cabeçalhos. O Icecast 2.5, na porta
+    // compatível, só responde depois deles: sem resposta logo, manda e espera de novo.
+    QByteArray ok = readLine(kShoutcastPatience);
+    const bool headersSent = ok.isEmpty() && isConnected();
+    if (headersSent) {
+        m_sock->write(h);
+        m_sock->waitForBytesWritten(kTimeout);
+        ok = readLine(kTimeout);
+    }
     if (!ok.startsWith("OK")) {
         m_error = ok.isEmpty() ? QStringLiteral("sem resposta do servidor") : QStringLiteral("senha recusada (%1)").arg(QString::fromUtf8(ok));
         disconnect();
@@ -129,13 +146,8 @@ bool IcyHttpSink::connectShoutcast()
         if (m_sock->readLine().trimmed().isEmpty())
             break;
     }
-    QByteArray h;
-    h += "icy-name:" + m_cfg.name.toUtf8() + "\r\n";
-    h += "icy-genre:" + m_cfg.genre.toUtf8() + "\r\n";
-    h += "icy-url:" + m_cfg.url.toUtf8() + "\r\n";
-    h += "icy-pub:" + QByteArray(m_cfg.isPublic ? "1" : "0") + "\r\n";
-    h += "icy-br:" + QByteArray::number(m_cfg.bitrateKbps) + "\r\n";
-    h += "content-type:" + m_mime.toUtf8() + "\r\n\r\n";
+    if (headersSent)
+        return true;
     m_sock->write(h);
     return m_sock->waitForBytesWritten(kTimeout);
 }

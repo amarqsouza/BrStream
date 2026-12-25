@@ -408,6 +408,30 @@ private Q_SLOTS:
         QCOMPARE(r.engine.snapshot().crossfaderGain[1], 1.0f);
     }
 
+    // Mandar para o monitor e tocar em seguida, no mesmo ciclo: nem uma amostra vai ao ar.
+    // A rampa da troca de saída é só para o que já está soando.
+    void monitorThenPlayNeverLeaks()
+    {
+        Rig r;
+        r.load(0, 0, constTrack(0.5f, 10000), 10000);
+        r.run(5); // carrega, em silêncio
+        const size_t before = r.stream.size() / 2;
+        Command c;
+        c.type = CommandType::SetOutput;
+        c.source = uint8_t(Source::Player1);
+        c.mode = uint8_t(OutputMode::Monitor);
+        c.monitor = 0;
+        r.post(c);
+        r.cmd(CommandType::Play);
+        r.run(10);
+        float leak = 0.0f;
+        for (size_t f = before; f < r.stream.size() / 2; ++f)
+            leak = std::max({leak, std::fabs(r.stream[f * 2]), std::fabs(r.main[f * 2])});
+        QCOMPARE(leak, 0.0f);
+        r.engine.updateSnapshot();
+        QVERIFY(r.engine.snapshot().buses[kBusMonitor0].peak[0] > 0.4f);
+    }
+
     // Saídas (5.3.1): placa de monitoramento nunca vai ao streaming; troca sem estalo.
     void outputRouting()
     {

@@ -96,6 +96,12 @@
         <translation>Galat XML di baris %1: %2</translation>
     </message>
     <message>
+        <source>BrStream is already open with this data folder:
+%1</source>
+        <translation>BrStream sudah terbuka dengan folder data ini:
+%1</translation>
+    </message>
+    <message>
         <source>not a Qt .ts file</source>
         <translation>bukan berkas .ts Qt</translation>
     </message>
@@ -2483,6 +2489,29 @@ WriteLn(&apos;Halo dari %1&apos;);
     </message>
 </context>
 <context>
+    <name>brs::StandardButtons</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ya</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Tidak</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Simpan</translation>
+    </message>
+</context>
+<context>
     <name>brs::Station</name>
     <message>
         <source>Player %1: file failed while playing; skipped</source>
@@ -2651,6 +2680,14 @@ WriteLn(&apos;Halo dari %1&apos;);
     <message>
         <source>Line input &quot;%1&quot; is back</source>
         <translation>Masukan line &quot;%1&quot; tersambung lagi</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; is back</source>
+        <translation>Kartu utama &quot;%1&quot; tersambung lagi</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; disconnected: there is no sound on it (the streaming goes on)</source>
+        <translation>Kartu utama &quot;%1&quot; terputus: tidak ada suara di sana (streaming tetap berjalan)</translation>
     </message>
 </context>
 <context>
@@ -2969,6 +3006,10 @@ WriteLn(&apos;Halo dari %1&apos;);
     <message>
         <source>unknown name &apos;%1&apos;</source>
         <translation>nama tidak dikenal &apos;%1&apos;</translation>
+    </message>
+    <message>
+        <source>too many nested levels</source>
+        <translation>terlalu banyak tingkat bersarang</translation>
     </message>
     <message>
         <source>too many nested calls (endless recursion?)</source>

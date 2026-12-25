@@ -60,6 +60,7 @@ VoiceFxPanel::VoiceFxPanel(Station &station, QWidget *parent) : QWidget(parent),
     for (int i = 0; i < 3; ++i) {
         m_depthLabels[size_t(i)] = new QLabel(this);
         m_depths[size_t(i)] = new QComboBox(this);
+        m_depths[size_t(i)]->setSizeAdjustPolicy(QComboBox::AdjustToContents); // a largura acompanha a troca de idioma
         depth->addRow(m_depthLabels[size_t(i)], m_depths[size_t(i)]);
     }
     left->addLayout(depth);

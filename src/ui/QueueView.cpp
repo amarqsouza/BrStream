@@ -121,8 +121,12 @@ int QueueView::dropRow(const QPoint &pos) const
 void QueueView::dragEnterEvent(QDragEnterEvent *e)
 {
     QTreeView::dragEnterEvent(e);
-    if (m_model->canDropMimeData(e->mimeData(), e->proposedAction(), -1, -1, {}))
+    if (!m_model->canDropMimeData(e->mimeData(), e->proposedAction(), -1, -1, {}))
+        return;
+    if (e->mimeData()->hasFormat(mime::kQueueItems))
         e->acceptProposedAction();
+    else
+        mime::acceptCopy(e);
 }
 
 void QueueView::dragMoveEvent(QDragMoveEvent *e)
@@ -173,7 +177,7 @@ void QueueView::dropEvent(QDropEvent *e)
         e->accept();
     } else {
         m_model->dropMimeData(e->mimeData(), Qt::CopyAction, row, 0, {});
-        e->acceptProposedAction();
+        mime::acceptCopy(e);
     }
     m_model->clearDragPreview();
     stopAutoScroll();

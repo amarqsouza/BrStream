@@ -260,6 +260,8 @@ PT = {
  'Start with the program': 'Iniciar com o programa', 'string not closed': 'texto sem fechar as aspas',
  'Syntax OK': 'Sintaxe OK', 'there is no encoder %1': 'não existe o encoder %1', 'this cannot be called': 'isto não pode ser chamado',
  'this value cannot be indexed': 'este valor não aceita índice',
+ 'BrStream is already open with this data folder:\n%1': 'O BrStream já está aberto com esta pasta de dados:\n%1',
+ 'too many nested levels': 'níveis aninhados demais',
  'too many nested calls (endless recursion?)': 'chamadas aninhadas demais (recursão sem fim?)',
  'type mismatch: cannot assign %1 to %2': 'tipo incompatível: não dá para atribuir %1 a %2',
  "unexpected character '%1'": "caractere inesperado '%1'", "unknown name '%1'": "nome desconhecido '%1'",
@@ -267,6 +269,10 @@ PT = {
  'User manual': 'Manual do usuário', 'The manual was not found at %1': 'O manual não foi encontrado em %1',
  'PAL scripts guide': 'Guia de scripts PAL',
  'Click or drag to jump to another point of the track': 'Clique ou arraste para ir a outro ponto da faixa',
+ # Botões padrão e placa principal ausente.
+ 'OK': 'OK', '&Yes': '&Sim', '&No': '&Não',
+ 'Main card "%1" disconnected: there is no sound on it (the streaming goes on)': 'Placa principal "%1" desconectada: não sai som nela (o streaming continua)',
+ 'Main card "%1" is back': 'A placa principal "%1" voltou',
  # Entrada do microfone (painel Voice FX).
  'Mic input:': 'Entrada do mic:', 'No input found': 'Nenhuma entrada encontrada',
  '%1 (unplugged)': '%1 (desconectada)', 'None (connect by hand in qpwgraph)': 'Nenhuma (ligar à mão no qpwgraph)',

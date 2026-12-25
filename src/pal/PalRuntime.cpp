@@ -77,6 +77,13 @@ struct ScriptRec final : ScriptContext, Hooks {
             yieldSlice();
     }
 
+    // Quanto falta para o fundo da pilha desta corrotina (ela cresce para baixo).
+    bool stackLow() const override
+    {
+        const char here = 0;
+        return reinterpret_cast<uintptr_t>(&here) - reinterpret_cast<uintptr_t>(stack.get()) < PalRuntime::kStackMargin;
+    }
+
     void yieldSlice()
     {
         slice = 0;

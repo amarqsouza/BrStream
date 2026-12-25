@@ -96,6 +96,12 @@
         <translation>第 %1 行 XML 错误：%2</translation>
     </message>
     <message>
+        <source>BrStream is already open with this data folder:
+%1</source>
+        <translation>BrStream 已使用此数据文件夹打开：
+%1</translation>
+    </message>
+    <message>
         <source>not a Qt .ts file</source>
         <translation>不是 Qt .ts 文件</translation>
     </message>
@@ -2483,6 +2489,29 @@ WriteLn(&apos;来自 %1 的问候&apos;);
     </message>
 </context>
 <context>
+    <name>brs::StandardButtons</name>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>是(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>否(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+</context>
+<context>
     <name>brs::Station</name>
     <message>
         <source>Player %1: file failed while playing; skipped</source>
@@ -2651,6 +2680,14 @@ WriteLn(&apos;来自 %1 的问候&apos;);
     <message>
         <source>Line input &quot;%1&quot; is back</source>
         <translation>线路输入“%1”已恢复</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; is back</source>
+        <translation>主声卡“%1”已恢复</translation>
+    </message>
+    <message>
+        <source>Main card &quot;%1&quot; disconnected: there is no sound on it (the streaming goes on)</source>
+        <translation>主声卡“%1”已断开：该声卡没有声音（流媒体继续）</translation>
     </message>
 </context>
 <context>
@@ -2969,6 +3006,10 @@ WriteLn(&apos;来自 %1 的问候&apos;);
     <message>
         <source>unknown name &apos;%1&apos;</source>
         <translation>未知名称“%1”</translation>
+    </message>
+    <message>
+        <source>too many nested levels</source>
+        <translation>嵌套层数过多</translation>
     </message>
     <message>
         <source>too many nested calls (endless recursion?)</source>
